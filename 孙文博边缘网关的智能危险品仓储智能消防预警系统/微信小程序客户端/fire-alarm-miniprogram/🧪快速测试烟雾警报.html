@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧪 快速测试烟雾警报</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .status {
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .status.disconnected {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .status.connected {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .config-section {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .config-section h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-connect {
+      background: #4caf50;
+      color: white;
+      grid-column: 1 / -1;
+    }
+
+    .btn-connect:hover {
+      background: #45a049;
+    }
+
+    .btn-danger {
+      background: #ff0000;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #cc0000;
+    }
+
+    .btn-success {
+      background: #2196F3;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #1976D2;
+    }
+
+    .btn-disconnect {
+      background: #f44336;
+      color: white;
+      grid-column: 1 / -1;
+    }
+
+    .btn-disconnect:hover {
+      background: #d32f2f;
+    }
+
+    .log-section {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .log-section h3 {
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .log-entry {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .log-entry.info {
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .log-entry.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .log-entry.warning {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .log-entry.error {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .message-preview {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .info-box {
+      background: #fff3cd;
+      border-left: 4px solid #ff9800;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+    }
+
+    .info-box p {
+      margin: 5px 0;
+      color: #856404;
+      font-size: 14px;
+    }
+
+    .info-box strong {
+      color: #ff6f00;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🧪 烟雾警报测试工具</h1>
+    <p class="subtitle">快速测试小程序烟雾警报功能</p>
+
+    <!-- 状态显示 -->
+    <div id="status" class="status disconnected">
+      ⚠️ 未连接到 MQTT 服务器
+    </div>
+
+    <!-- 信息提示 -->
+    <div class="info-box">
+      <p><strong>测试说明：</strong></p>
+      <p>1. 点击"连接到 MQTT"按钮连接服务器</p>
+      <p>2. 点击"触发烟雾警报"发送 detected 消息</p>
+      <p>3. 点击"解除烟雾警报"发送 clean 消息</p>
+      <p>4. 在小程序中观察警报弹窗效果</p>
+    </div>
+
+    <!-- 连接配置 -->
+    <div class="config-section">
+      <h3>⚙️ MQTT 配置</h3>
+      <div class="input-group">
+        <label>服务器地址</label>
+        <input type="text" id="host" value="120.55.7.128" readonly>
+      </div>
+      <div class="input-group">
+        <label>端口</label>
+        <input type="text" id="port" value="1883" readonly>
+      </div>
+      <div class="input-group">
+        <label>主题</label>
+        <input type="text" id="topic" value="home/alarm/smoke" readonly>
+      </div>
+    </div>
+
+    <!-- 按钮组 -->
+    <div class="button-group">
+      <button class="btn-connect" onclick="connect()">🔌 连接到 MQTT</button>
+    </div>
+
+    <div id="controlButtons" style="display: none;">
+      <div class="button-group">
+        <button class="btn-danger" onclick="sendSmokeDetected()">🔥 触发烟雾警报</button>
+        <button class="btn-success" onclick="sendSmokeClean()">✅ 解除烟雾警报</button>
+      </div>
+      <div class="button-group">
+        <button class="btn-disconnect" onclick="disconnect()">🔌 断开连接</button>
+      </div>
+    </div>
+
+    <!-- 消息预览 -->
+    <div class="config-section">
+      <h3>📝 消息预览</h3>
+      <div class="message-preview" id="messagePreview">
+主题: home/alarm/smoke
+
+触发警报消息:
+{"smoke": "detected"}
+
+解除警报消息:
+{"smoke": "clean"}
+      </div>
+    </div>
+
+    <!-- 日志显示 -->
+    <div class="log-section">
+      <h3>📋 操作日志</h3>
+      <div id="logContainer"></div>
+    </div>
+  </div>
+
+  <!-- MQTT.js 库 -->
+  <script src="https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js"></script>
+
+  <script>
+    let client = null;
+    const topic = 'home/alarm/smoke';
+
+    // 添加日志
+    function addLog(message, type = 'info') {
+      const logContainer = document.getElementById('logContainer');
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      entry.textContent = `[${timestamp}] ${message}`;
+      logContainer.insertBefore(entry, logContainer.firstChild);
+
+      // 限制日志数量
+      if (logContainer.children.length > 20) {
+        logContainer.removeChild(logContainer.lastChild);
+      }
+    }
+
+    // 更新状态
+    function updateStatus(message, isConnected) {
+      const statusDiv = document.getElementById('status');
+      statusDiv.textContent = message;
+      statusDiv.className = isConnected ? 'status connected' : 'status disconnected';
+    }
+
+    // 连接到 MQTT
+    function connect() {
+      addLog('正在连接到 MQTT 服务器...', 'info');
+      updateStatus('⏳ 正在连接...', false);
+
+      try {
+        client = mqtt.connect('ws://120.55.7.128:8083/mqtt', {
+          clientId: 'SmokeAlarmTest_' + Math.random().toString(16).substr(2, 8),
+          clean: true,
+          connectTimeout: 30000,
+          reconnectPeriod: 0 // 禁用自动重连
+        });
+
+        client.on('connect', function() {
+          addLog('✅ 成功连接到 MQTT 服务器', 'success');
+          updateStatus('✅ 已连接到 MQTT 服务器', true);
+          document.querySelector('.btn-connect').style.display = 'none';
+          document.getElementById('controlButtons').style.display = 'block';
+        });
+
+        client.on('error', function(err) {
+          addLog('❌ 连接错误: ' + err.message, 'error');
+          updateStatus('❌ 连接失败', false);
+        });
+
+        client.on('close', function() {
+          addLog('⚠️ 连接已关闭', 'warning');
+          updateStatus('⚠️ 未连接到 MQTT 服务器', false);
+          document.querySelector('.btn-connect').style.display = 'block';
+          document.getElementById('controlButtons').style.display = 'none';
+        });
+      } catch (err) {
+        addLog('❌ 连接失败: ' + err.message, 'error');
+        updateStatus('❌ 连接失败', false);
+      }
+    }
+
+    // 发送烟雾检测消息
+    function sendSmokeDetected() {
+      if (!client || !client.connected) {
+        addLog('❌ 未连接到 MQTT 服务器', 'error');
+        return;
+      }
+
+      const message = JSON.stringify({ smoke: 'detected' });
+      
+      client.publish(topic, message, { qos: 1 }, function(err) {
+        if (err) {
+          addLog('❌ 发送失败: ' + err.message, 'error');
+        } else {
+          addLog('🔥 已发送烟雾警报: ' + message, 'warning');
+          addLog('📱 请在小程序中查看警报弹窗', 'info');
+        }
+      });
+    }
+
+    // 发送烟雾清除消息
+    function sendSmokeClean() {
+      if (!client || !client.connected) {
+        addLog('❌ 未连接到 MQTT 服务器', 'error');
+        return;
+      }
+
+      const message = JSON.stringify({ smoke: 'clean' });
+      
+      client.publish(topic, message, { qos: 1 }, function(err) {
+        if (err) {
+          addLog('❌ 发送失败: ' + err.message, 'error');
+        } else {
+          addLog('✅ 已发送清除信号: ' + message, 'success');
+          addLog('📱 警报应已解除', 'info');
+        }
+      });
+    }
+
+    // 断开连接
+    function disconnect() {
+      if (client) {
+        client.end();
+        addLog('⚠️ 已断开连接', 'warning');
+      }
+    }
+
+    // 页面加载时的提示
+    window.onload = function() {
+      addLog('🎯 测试工具已就绪', 'info');
+      addLog('💡 请先连接到 MQTT 服务器', 'info');
+    };
+
+    // 页面关闭时断开连接
+    window.onbeforeunload = function() {
+      if (client) {
+        client.end();
+      }
+    };
+  </script>
+</body>
+</html>
+

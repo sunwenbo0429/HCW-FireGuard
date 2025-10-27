@@ -1,0 +1,87 @@
+/* ================ 全局基础样式 ================ */
+/* 主窗口/容器背景：微信风格浅灰 + 磨砂毛玻璃（Win10+ 效果更明显） */
+QWidget {
+    background-color: #F2F2F2; /* 微信主色调浅灰 */
+    /* 毛玻璃效果（按需开启，部分系统/环境可能不兼容） */
+    /* background: rgba(255, 255, 255, 0.8); */
+    /* backdrop-filter: blur(10px); */
+}
+
+/* ================ 按钮样式（微信绿主题） ================ */
+QPushButton {
+    /* 微信绿背景 + 圆角 */
+    background-color: #28C168;
+    color: #FFFFFF;           /* 白色文字 */
+    font-size: 14px;          /* 文字大小适配 */
+    font-weight: 500;         /* 文字稍粗，更清晰 */
+    border: none;             /* 去掉默认边框 */
+    border-radius: 6px;       /* 圆角，贴近微信按钮风格 */
+    padding: 8px 16px;        /* 内边距，保证按钮大小适中 */
+}
+
+/* 鼠标悬浮：按钮微亮 */
+QPushButton:hover {
+    background-color: #26B360; /* 比原绿稍深 */
+}
+
+/* 鼠标按下：按钮加深，模拟按压感 */
+QPushButton:pressed {
+    background-color: #239E54; /* 更深的绿色 */
+}
+
+/* 按钮禁用态（可选，如需处理不可点击场景） */
+QPushButton:disabled {
+    background-color: #CCCCCC;
+    color: #999999;
+}
+
+/* ================ 子 Widget 容器（按需调整） ================ */
+/* 若子 Widget 需要独立背景/边框，可通过 objectName 精准控制 */
+QWidget#widget_3,
+QWidget#widget_2,
+QWidget#widget_5,
+QWidget#widget_4 {
+    background-color: #FFFFFF; /* 白色卡片背景，贴近微信简洁风格 */
+    border-radius: 8px;        /* 卡片圆角 */
+    border: 1px solid #ECECEC; /* 浅灰边框，区分层次 */
+    padding: 8px;              /* 内边距，避免内容贴边 */
+}
+
+/* ================ 标签（QLabel）样式 ================ */
+QLabel {
+    color: #333333;            /* 深灰文字，清晰易读 */
+    font-size: 14px;           /* 统一字号 */
+}
+
+/* 标题类标签（可给重要标签单独设 objectName，如 titleLabel） */
+QLabel#titleLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: #222222;
+}
+
+/* ================ 间隔器（Spacer）无需显式样式 ================ */
+/* 默认透明，不影响布局 */
+/* ================ 特定按钮（pushButton_3）带图片样式 ================ */
+QPushButton#pushButton_3 {
+    /* 设置按钮图标 */
+    qproperty-icon: url(:/qrc/connect.png);
+    /* 图标大小（根据需要调整） */
+    qproperty-iconSize: 16px 16px;
+    /* 图标与文字间距（如果按钮有文字） */
+    padding-left: 24px; /* 给图标留出空间 */
+}
+
+/* 保持按钮其他状态的样式一致性 */
+QPushButton#pushButton_3:hover {
+    background-color: #26B360;
+}
+
+QPushButton#pushButton_3:pressed {
+    background-color: #239E54;
+}
+
+QPushButton#pushButton_3:disabled {
+    background-color: #CCCCCC;
+    color: #999999;
+}

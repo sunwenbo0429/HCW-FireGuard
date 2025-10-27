@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/">
+        <file>tx_1.jpg</file>
+        <file>mymessage.qss</file>
+        <file>back.png</file>
+        <file>send.png</file>
+        <file>interface (1).qss</file>
+        <file>lo.png</file>
+        <file>LoginWidget (1).qss</file>
+    </qresource>
+</RCC>

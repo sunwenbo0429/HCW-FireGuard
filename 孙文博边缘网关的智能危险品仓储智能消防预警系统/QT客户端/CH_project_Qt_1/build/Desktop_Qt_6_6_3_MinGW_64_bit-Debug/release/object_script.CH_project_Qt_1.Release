@@ -1,0 +1,16 @@
+release/jdtmypushbutton.o
+release/main.o
+release/mqttclient.o
+release/plotwindow.o
+release/qcustomplot.o
+release/widget.o
+release/widget2.o
+release/widget3.o
+release/qrc_qrt.o
+release/moc_jdtmypushbutton.o
+release/moc_mqttclient.o
+release/moc_plotwindow.o
+release/moc_qcustomplot.o
+release/moc_widget.o
+release/moc_widget2.o
+release/moc_widget3.o

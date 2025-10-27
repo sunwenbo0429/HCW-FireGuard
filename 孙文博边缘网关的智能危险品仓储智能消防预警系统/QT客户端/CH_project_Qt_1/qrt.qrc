@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qrt/11.qss</file>
+        <file>qrt/222.png</file>
+        <file>qrt/interface.qss</file>
+    </qresource>
+</RCC>

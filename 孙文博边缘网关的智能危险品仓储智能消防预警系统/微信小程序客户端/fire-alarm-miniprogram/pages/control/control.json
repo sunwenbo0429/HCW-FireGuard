@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "图形显示控制",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50,
+  "usingComponents": {
+    "switch-button": "/components/switch-button/switch-button"
+  }
+}

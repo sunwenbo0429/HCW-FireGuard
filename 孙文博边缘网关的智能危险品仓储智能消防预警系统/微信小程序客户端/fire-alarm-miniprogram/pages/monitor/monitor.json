@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "数据监控",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "switch-button": "/components/switch-button/switch-button"
+  }
+}

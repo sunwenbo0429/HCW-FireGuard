@@ -1,0 +1,288 @@
+<!--pages/monitor/monitor.wxml - 数据监控页面-->
+
+<view class="page-container">
+  <view class="container">
+    <!-- 页面标题 -->
+    <view class="page-title animate-fadeIn">
+      数据监控 - 智能传感器实时监控
+    </view>
+
+    <!-- 控制面板 -->
+    <view class="control-panel">
+      <view class="control-header">
+        <text class="panel-title">监控控制面板</text>
+        <view class="status-display">
+          <view class="status-indicator status-{{isRunning ? 'normal' : 'muted'}}"></view>
+          <text class="status-text">状态: {{statusText}}</text>
+        </view>
+      </view>
+      
+      <view class="control-buttons">
+        <button class="btn {{isRunning ? 'btn-disabled' : 'btn-success'}}" 
+                bindtap="startMonitoring" disabled="{{isRunning}}">
+          {{isRunning ? '监控中...' : '开始监控'}}
+        </button>
+        <button class="btn {{!isRunning ? 'btn-disabled' : 'btn-danger'}}" 
+                bindtap="stopMonitoring" disabled="{{!isRunning}}">
+          停止监控
+        </button>
+        <button class="btn btn-warning" bindtap="resetData">
+          重置数据
+        </button>
+      </view>
+      
+      <view class="control-settings">
+        <view class="setting-item">
+          <text class="setting-label">更新间隔:</text>
+          <slider class="interval-slider" 
+                  min="100" max="3000" step="100" 
+                  value="{{updateInterval}}"
+                  bindchange="onIntervalChange" 
+                  block-size="20" 
+                  activeColor="#3182ce" 
+                  backgroundColor="#4a5568" />
+          <text class="setting-value">{{updateInterval}}ms</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 警报显示区域已移除，警报现在使用全局弹窗显示 -->
+    <!-- 图表显示区域 -->
+    <view class="chart-section">
+      <view class="section-title">实时传感器数据图表</view>
+      
+      <view class="chart-container">
+        <canvas class="chart-canvas" 
+                canvas-id="sensorChart" 
+                disable-scroll="true"
+                bindtouchstart="onChartTouchStart"
+                bindtouchmove="onChartTouchMove"
+                bindtouchend="onChartTouchEnd">
+        </canvas>
+        
+        <!-- 图表图例 -->
+        <view class="chart-legend">
+          <view class="legend-item" wx:for="{{sensors}}" wx:key="name">
+            <view class="legend-color" style="background-color: {{item.color}}"></view>
+            <text class="legend-label">{{item.displayName}} ({{item.unit}})</text>
+            <text class="legend-value">{{item.currentValue}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 监控窗口警报显示 -->
+      <view class="monitor-alarms-container">
+        <!-- 温度警报窗口 -->
+        <view class="monitor-alarm-window {{monitorAlarms.temperature.active ? 'alarm-active' : ''}}"
+              style="border-color: {{monitorAlarms.temperature.active ? monitorAlarms.temperature.color : '#4a5568'}};">
+          <view class="alarm-window-header" style="background-color: {{monitorAlarms.temperature.active ? monitorAlarms.temperature.color : '#2d3748'}};">
+            <text class="alarm-window-title">温度监控</text>
+          </view>
+          <view class="alarm-window-content">
+            <view wx:if="{{monitorAlarms.temperature.active}}" class="alarm-display">
+              <text class="alarm-icon">{{monitorAlarms.temperature.icon}}</text>
+              <text class="alarm-message">{{monitorAlarms.temperature.message}}</text>
+              <text class="alarm-value" wx:if="{{monitorAlarms.temperature.value}}">
+                当前值: {{monitorAlarms.temperature.value}}
+              </text>
+            </view>
+            <view wx:else class="alarm-normal">
+              <text class="normal-icon">✅</text>
+              <text class="normal-text">正常</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 湿度警报窗口 -->
+        <view class="monitor-alarm-window {{monitorAlarms.humidity.active ? 'alarm-active' : ''}}"
+              style="border-color: {{monitorAlarms.humidity.active ? monitorAlarms.humidity.color : '#4a5568'}};">
+          <view class="alarm-window-header" style="background-color: {{monitorAlarms.humidity.active ? monitorAlarms.humidity.color : '#2d3748'}};">
+            <text class="alarm-window-title">湿度监控</text>
+          </view>
+          <view class="alarm-window-content">
+            <view wx:if="{{monitorAlarms.humidity.active}}" class="alarm-display">
+              <text class="alarm-icon">{{monitorAlarms.humidity.icon}}</text>
+              <text class="alarm-message">{{monitorAlarms.humidity.message}}</text>
+              <text class="alarm-value" wx:if="{{monitorAlarms.humidity.value}}">
+                当前值: {{monitorAlarms.humidity.value}}
+              </text>
+            </view>
+            <view wx:else class="alarm-normal">
+              <text class="normal-icon">✅</text>
+              <text class="normal-text">正常</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- TVOC警报窗口 -->
+        <view class="monitor-alarm-window {{monitorAlarms.tvoc.active ? 'alarm-active' : ''}}"
+              style="border-color: {{monitorAlarms.tvoc.active ? monitorAlarms.tvoc.color : '#4a5568'}};">
+          <view class="alarm-window-header" style="background-color: {{monitorAlarms.tvoc.active ? monitorAlarms.tvoc.color : '#2d3748'}};">
+            <text class="alarm-window-title">TVOC监控</text>
+          </view>
+          <view class="alarm-window-content">
+            <view wx:if="{{monitorAlarms.tvoc.active}}" class="alarm-display">
+              <text class="alarm-icon">{{monitorAlarms.tvoc.icon}}</text>
+              <text class="alarm-message">{{monitorAlarms.tvoc.message}}</text>
+              <text class="alarm-value" wx:if="{{monitorAlarms.tvoc.value}}">
+                当前值: {{monitorAlarms.tvoc.value}}
+              </text>
+            </view>
+            <view wx:else class="alarm-normal">
+              <text class="normal-icon">✅</text>
+              <text class="normal-text">正常</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 传感器配置区域 -->
+    <view class="sensor-config-section">
+      <view class="section-title">传感器配置</view>
+      
+      <view class="config-tabs">
+        <view class="config-tab {{selectedSensor === 'temperature' ? 'active' : ''}}"
+              bindtap="selectSensor" data-sensor="temperature">
+          温度传感器
+        </view>
+        <view class="config-tab {{selectedSensor === 'humidity' ? 'active' : ''}}"
+              bindtap="selectSensor" data-sensor="humidity">
+          湿度传感器
+        </view>
+        <view class="config-tab {{selectedSensor === 'tvoc' ? 'active' : ''}}"
+              bindtap="selectSensor" data-sensor="tvoc">
+          TVOC传感器
+        </view>
+      </view>
+      
+      <view class="sensor-config-panel">
+        <view class="config-group" wx:for="{{sensorConfigs}}" wx:key="name" 
+              wx:if="{{item.name === selectedSensor}}">
+          
+          <!-- 颜色设置 -->
+          <view class="config-item">
+            <view class="config-label">显示颜色:</view>
+            <view class="color-options">
+              <view class="color-option {{item.color === '#ff4444' ? 'selected' : ''}}"
+                    style="background-color: #ff4444"
+                    bindtap="changeColor" data-sensor="{{item.name}}" data-color="#ff4444">
+              </view>
+              <view class="color-option {{item.color === '#44ff44' ? 'selected' : ''}}"
+                    style="background-color: #44ff44"
+                    bindtap="changeColor" data-sensor="{{item.name}}" data-color="#44ff44">
+              </view>
+              <view class="color-option {{item.color === '#4444ff' ? 'selected' : ''}}"
+                    style="background-color: #4444ff"
+                    bindtap="changeColor" data-sensor="{{item.name}}" data-color="#4444ff">
+              </view>
+              <view class="color-option {{item.color === '#ffff44' ? 'selected' : ''}}"
+                    style="background-color: #ffff44"
+                    bindtap="changeColor" data-sensor="{{item.name}}" data-color="#ffff44">
+              </view>
+              <view class="color-option {{item.color === '#ff44ff' ? 'selected' : ''}}"
+                    style="background-color: #ff44ff"
+                    bindtap="changeColor" data-sensor="{{item.name}}" data-color="#ff44ff">
+              </view>
+              <view class="color-option {{item.color === '#44ffff' ? 'selected' : ''}}"
+                    style="background-color: #44ffff"
+                    bindtap="changeColor" data-sensor="{{item.name}}" data-color="#44ffff">
+              </view>
+            </view>
+          </view>
+          
+          <!-- 线条样式 -->
+          <view class="config-item">
+            <view class="config-label">线条样式:</view>
+            <picker range="{{lineStyles}}" range-key="label" 
+                    value="{{item.styleIndex}}" bindchange="changeLineStyle" 
+                    data-sensor="{{item.name}}">
+              <view class="picker-display">
+                <text>{{lineStyles[item.styleIndex].label}}</text>
+                <text class="picker-arrow">></text>
+              </view>
+            </picker>
+          </view>
+          
+          <!-- 线条粗细 -->
+          <view class="config-item">
+            <view class="config-label">线条粗细:</view>
+            <view class="width-control">
+              <slider min="1" max="8" step="1" 
+                      value="{{item.width}}"
+                      bindchange="changeLineWidth" 
+                      data-sensor="{{item.name}}"
+                      block-size="16" 
+                      activeColor="#3182ce" 
+                      backgroundColor="#4a5568" />
+              <text class="width-value">{{item.width}}px</text>
+            </view>
+          </view>
+          
+          <!-- 显示开关 -->
+          <view class="config-item">
+            <view class="config-label">显示该传感器:</view>
+            <switch-button 
+              checked="{{item.visible}}"
+              bindchange="toggleSensorVisibility"
+              data-sensor="{{item.name}}">
+            </switch-button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据统计区域 -->
+    <view class="stats-section">
+      <view class="section-title">数据统计</view>
+      
+      <view class="stats-grid">
+        <view class="stat-card" wx:for="{{sensorStats}}" wx:key="name">
+          <view class="stat-header">
+            <view class="stat-color" style="background-color: {{item.color}}"></view>
+            <text class="stat-name">{{item.displayName}}</text>
+          </view>
+          <view class="stat-content">
+            <view class="stat-row">
+              <text class="stat-label">当前值:</text>
+              <text class="stat-value current">{{item.current}} {{item.unit}}</text>
+            </view>
+            <view class="stat-row">
+              <text class="stat-label">最大值:</text>
+              <text class="stat-value max">{{item.max}} {{item.unit}}</text>
+            </view>
+            <view class="stat-row">
+              <text class="stat-label">最小值:</text>
+              <text class="stat-value min">{{item.min}} {{item.unit}}</text>
+            </view>
+            <view class="stat-row">
+              <text class="stat-label">平均值:</text>
+              <text class="stat-value avg">{{item.avg}} {{item.unit}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据导出区域 -->
+    <view class="export-section">
+      <view class="section-title">数据导出</view>
+      
+      <view class="export-panel">
+        <view class="export-info">
+          <text class="info-text">当前已记录 {{totalDataPoints}} 个数据点</text>
+          <text class="info-text">数据时间跨度: {{dataTimeSpan}}</text>
+        </view>
+        
+        <view class="export-buttons">
+          <button class="btn btn-primary" bindtap="exportData">
+            导出CSV数据
+          </button>
+          <button class="btn btn-success" bindtap="shareData">
+            分享数据报告
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,287 @@
+/* MQTT测试页面样式 */
+.container {
+  padding: 30rpx;
+  background: linear-gradient(135deg, #172343 0%, #1a2a4a 100%);
+  min-height: 100vh;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #63EDBC;
+  margin-bottom: 20rpx;
+}
+
+/* 配置区域 */
+.config-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  border: 2rpx solid rgba(99, 237, 188, 0.2);
+}
+
+.form-group {
+  margin-bottom: 25rpx;
+}
+
+.label {
+  display: block;
+  color: #a0aec0;
+  font-size: 26rpx;
+  margin-bottom: 10rpx;
+}
+
+.input, .textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2rpx solid rgba(99, 237, 188, 0.3);
+  border-radius: 10rpx;
+  padding: 20rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+}
+
+.textarea {
+  min-height: 150rpx;
+}
+
+/* 📋 输入框和选择按钮组合 */
+.input-with-select {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.input-with-select .flex-1 {
+  flex: 1;
+}
+
+.select-btn {
+  width: 80rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10rpx;
+  border: 2rpx solid #667eea;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.select-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.2);
+}
+
+.select-btn .iconfont {
+  font-size: 32rpx;
+}
+
+.quick-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  background: rgba(99, 237, 188, 0.2);
+  color: #63EDBC;
+  border: 2rpx solid #63EDBC;
+  font-size: 26rpx;
+  padding: 15rpx;
+  border-radius: 10rpx;
+}
+
+/* 状态区域 */
+.status-section {
+  margin-bottom: 30rpx;
+}
+
+.status-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+  border: 3rpx solid;
+  animation: pulse 2s infinite;
+}
+
+.status-connected {
+  border-color: #63EDBC;
+  background: rgba(99, 237, 188, 0.1);
+}
+
+.status-disconnected {
+  border-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* 控制按钮 */
+.control-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.control-btn {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 15rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.connect-btn {
+  background: linear-gradient(135deg, #63EDBC 0%, #4ecba8 100%);
+}
+
+.connect-btn[disabled] {
+  background: #4a5568;
+  color: #718096;
+}
+
+.disconnect-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+}
+
+.disconnect-btn[disabled] {
+  background: #4a5568;
+  color: #718096;
+}
+
+/* 断开连接功能说明 */
+.disconnect-info {
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 15rpx;
+  padding: 25rpx;
+  margin-top: 30rpx;
+  border: 2rpx solid rgba(255, 107, 107, 0.3);
+}
+
+.info-title {
+  color: #ff6b6b;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.info-text {
+  display: block;
+  color: #e2e8f0;
+  font-size: 26rpx;
+  line-height: 1.8;
+  padding-left: 10rpx;
+}
+
+/* 测试区域 */
+.test-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  border: 2rpx solid rgba(99, 237, 188, 0.2);
+}
+
+.action-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #63EDBC 0%, #4ecba8 100%);
+  color: #172343;
+  font-weight: bold;
+  font-size: 28rpx;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  margin-top: 20rpx;
+}
+
+.subscribed-topics {
+  margin-top: 20rpx;
+}
+
+.sub-title {
+  display: block;
+  color: #a0aec0;
+  font-size: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.topic-item {
+  background: rgba(99, 237, 188, 0.2);
+  color: #63EDBC;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: 1rpx solid #63EDBC;
+}
+
+/* 日志区域 */
+.log-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  border: 2rpx solid rgba(99, 237, 188, 0.2);
+}
+
+.clear-btn {
+  width: 100%;
+  background: rgba(255, 107, 107, 0.2);
+  color: #ff6b6b;
+  font-size: 24rpx;
+  padding: 15rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #ff6b6b;
+}
+
+.log-scroll {
+  height: 500rpx;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10rpx;
+  padding: 20rpx;
+}
+
+.log-item {
+  margin-bottom: 15rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid rgba(99, 237, 188, 0.1);
+}
+
+.log-time {
+  display: block;
+  color: #63EDBC;
+  font-size: 22rpx;
+  margin-bottom: 5rpx;
+}
+
+.log-content {
+  display: block;
+  color: #ffffff;
+  font-size: 24rpx;
+  word-break: break-all;
+}

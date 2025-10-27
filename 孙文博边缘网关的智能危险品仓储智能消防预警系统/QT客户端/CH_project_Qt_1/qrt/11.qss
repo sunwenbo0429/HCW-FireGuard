@@ -1,0 +1,125 @@
+/* 通用样式设置 */
+/* 主窗口样式 */
+QWidget {
+    background-color: #172343;
+    color: #e2e8f0;
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    font-size: 14px;
+}
+
+/* 主标题样式 */
+QLabel#label_ceng1_title {
+    background-color: #182442;
+    color: #63EDBC;
+    font-size: 27px;
+    font-weight: bold;
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    padding: 10px;
+}
+/* widget_ceng1背景样式 */
+QWidget#widget_ceng1 {
+    background-color: #182442;
+}
+
+/* 控制按钮样式 */
+/* widget_ceng2下的按钮样式 */
+QWidget#widget_ceng2 QPushButton#pushButton_pic,
+QWidget#widget_ceng2 QPushButton#pushButton_data {
+    background-color: #1e3a8a;
+    color: #02C4F9;
+    border-radius: 4px;
+    padding: 0;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    margin: 0;
+}
+
+QWidget#widget_ceng2 QPushButton#pushButton_pic:hover,
+QWidget#widget_ceng2 QPushButton#pushButton_data:hover {
+    background-color: #2563eb;
+}
+
+QWidget#widget_ceng2 QPushButton#pushButton_pic:pressed,
+QWidget#widget_ceng2 QPushButton#pushButton_data:pressed {
+    background-color: #1d4ed8;
+    color: #FCFCFC;
+}
+
+/* 选中状态效果 - 点击后保持的样式 */
+QWidget#widget_ceng2 QPushButton#pushButton_pic:checked {
+    background-color: #1d4ed8;
+    color: #FCFCFC;
+}
+
+QWidget#widget_ceng2 QPushButton#pushButton_data:checked {
+    background-color: #1d4ed8;
+    color: #FCFCFC;
+}
+
+/* 确保按钮在堆栈索引变化后保持选中状态样式 */
+QWidget#widget_ceng2 QPushButton#pushButton_pic {
+    qproperty-checkable: true;
+}
+
+QWidget#widget_ceng2 QPushButton#pushButton_data {
+    qproperty-checkable: true;
+}
+
+/* 堆叠窗口样式 */
+QStackedWidget {
+    background-color: #1e293b;
+    border-radius: 4px;
+}
+
+
+QLabel#label_wid2_c11, QLabel#label_wid2_c12, QLabel#label_wid2_c13 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #38b2ac;
+}
+
+QLabel#label_wid2_c21, QLabel#label_wid2_c22, QLabel#label_wid2_c23 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #3182ce;
+}
+
+/* 数据显示框样式（模拟实时数据框） */
+QFrame {
+    background-color: #1a202c;
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+/* 这个生效 */
+/* 普通按钮样式调整 */
+QPushButton {
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight:500;
+}
+
+QPushButton:hover {
+    background-color: #2b6cb0;
+}
+
+QPushButton:pressed {
+    background-color: #2c5282;
+}
+
+
+/* 主标题样式 */
+QLabel#label_title {
+    background-color: #182442;
+    color: #63EDBC;
+    font-size: 22px;
+    font-weight: bold;
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    padding: 10px;
+}

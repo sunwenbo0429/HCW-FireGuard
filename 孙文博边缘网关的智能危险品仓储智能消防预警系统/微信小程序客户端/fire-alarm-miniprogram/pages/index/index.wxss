@@ -1,0 +1,644 @@
+/* pages/index/index.wxss - 首页样式 */
+
+.page-container {
+  background: linear-gradient(135deg, #172343 0%, #1e293b 50%, #182442 100%);
+}
+
+/* 状态网格 */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+}
+
+/* 中等屏幕适配 */
+@media (max-width: 900rpx) {
+  .status-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14rpx;
+  }
+}
+
+/* 状态项样式 */
+.status-item {
+  text-align: center;
+  padding: 20rpx 12rpx;
+  background-color: #2d3748;
+  border-radius: 8rpx;
+  border: 2rpx solid #4a5568;
+  transition: all 0.3s ease;
+  min-height: 120rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.status-item:hover {
+  border-color: #63EDBC;
+  transform: translateY(-2rpx);
+}
+
+.status-value {
+  display: block;
+  margin-bottom: 8rpx;
+  font-size: 32rpx;
+  line-height: 1.2;
+  word-break: break-all;
+  min-height: 40rpx;
+}
+
+.status-label {
+  font-size: 22rpx;
+  line-height: 1.2;
+}
+
+/* 警报级别徽章 */
+.alarm-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.alarm-level-0 {
+  background-color: #38a169;
+}
+
+.alarm-level-1 {
+  background-color: #ed8936;
+}
+
+.alarm-level-2 {
+  background-color: #e53e3e;
+}
+
+.alarm-level-3 {
+  background-color: #e53e3e;
+  animation: pulse 1s infinite;
+}
+
+/* 警报消息 */
+.alarm-message {
+  padding: 16rpx;
+  background-color: rgba(237, 137, 54, 0.1);
+  border: 2rpx solid #ed8936;
+  border-radius: 8rpx;
+  text-align: center;
+}
+
+.alarm-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 导航卡片 */
+.nav-section {
+  margin: 32rpx 0;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.nav-card {
+  background-color: #1a202c;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-card:hover {
+  border-color: #3182ce;
+  background-color: #2d3748;
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(49, 130, 206, 0.2);
+}
+
+.nav-card:active {
+  transform: translateY(0);
+}
+
+.nav-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 24rpx;
+  background: linear-gradient(135deg, #3182ce, #63b3ed);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-icon-text {
+  font-size: 40rpx;
+}
+
+.nav-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #e2e8f0;
+  margin-bottom: 8rpx;
+}
+
+.nav-desc {
+  font-size: 26rpx;
+  color: #a0aec0;
+  margin-bottom: 8rpx;
+}
+
+.nav-status {
+  font-size: 24rpx;
+}
+
+.nav-arrow {
+  font-size: 48rpx;
+  color: #4a5568;
+  font-weight: bold;
+  margin-left: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.nav-card:hover .nav-arrow {
+  color: #3182ce;
+  transform: translateX(8rpx);
+}
+
+/* 快速操作 */
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+/* 系统信息 */
+.system-info {
+  space-y: 16rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #4a5568;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* 响应式适配 */
+@media (max-width: 750rpx) {
+  .status-grid {
+    grid-template-columns: 1fr;
+    gap: 12rpx;
+  }
+  
+  .nav-grid {
+    grid-template-columns: 1fr;
+    gap: 16rpx;
+  }
+  
+  .nav-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 24rpx;
+  }
+  
+  .nav-icon {
+    margin-right: 0;
+    margin-bottom: 16rpx;
+  }
+  
+  .nav-arrow {
+    display: none;
+  }
+  
+  .quick-actions {
+    flex-direction: column;
+  }
+  
+  .quick-actions .btn {
+    margin-left: 0 !important;
+    margin-bottom: 16rpx;
+  }
+  
+  .status-item {
+    padding: 16rpx 8rpx;
+    min-height: 100rpx;
+  }
+  
+  .status-value {
+    font-size: 28rpx;
+  }
+  
+  .status-label {
+    font-size: 20rpx;
+  }
+  
+  .alarm-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .alarm-actions .btn {
+    margin-left: 0 !important;
+    margin-bottom: 16rpx;
+    width: 100%;
+    max-width: 200rpx;
+  }
+}
+
+/* 加载动画增强 */
+.loading {
+  border-width: 3rpx;
+}
+
+/* 特殊效果 */
+.nav-card.active {
+  border-color: #63EDBC;
+  box-shadow: 0 0 24rpx rgba(99, 237, 188, 0.3);
+}
+
+/* 状态指示器增强 */
+.status-indicator {
+  position: relative;
+}
+
+.status-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.3;
+  animation: ripple 2s infinite;
+}
+
+@keyframes ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ==================== MQTT消息日志样式 ==================== */
+
+/* 清空按钮 */
+.btn-clear {
+  padding: 6rpx 20rpx;
+  background-color: #e53e3e;
+  color: white;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-clear:active {
+  background-color: #c53030;
+  transform: scale(0.95);
+}
+
+/* 空消息提示 */
+.empty-message {
+  padding: 60rpx 32rpx;
+  text-align: center;
+}
+
+/* MQTT日志滚动区域 */
+.mqtt-log-scroll {
+  max-height: 600rpx;
+  padding: 16rpx 0;
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+}
+
+/* 消息列表容器 */
+.mqtt-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+/* 单条消息卡片 */
+.mqtt-message {
+  background-color: #2d3748;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  transition: all 0.3s ease;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.mqtt-message:hover {
+  border-color: #63EDBC;
+  transform: translateX(-4rpx);
+}
+
+/* 消息时间行 */
+.msg-time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid #4a5568;
+}
+
+/* 消息时间文本 */
+.msg-time-text {
+  font-size: 24rpx;
+  color: #60a5fa;
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+/* 新消息徽章 */
+.msg-badge {
+  padding: 4rpx 12rpx;
+  background: linear-gradient(135deg, #63EDBC 0%, #4FD1C5 100%);
+  color: #1a202c;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  font-weight: bold;
+}
+
+/* 消息主题 */
+.msg-topic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-bottom: 12rpx;
+  gap: 8rpx;
+}
+
+/* 消息内容 */
+.msg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+/* 消息标签 */
+.msg-label {
+  font-size: 24rpx;
+  color: #a0aec0;
+  font-weight: 500;
+  min-width: 80rpx;
+}
+
+/* 消息值 */
+.msg-value {
+  font-size: 26rpx;
+  color: #e2e8f0;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+/* 消息数据区域 */
+.msg-data {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  padding-left: 16rpx;
+  border-left: 3rpx solid #4FD1C5;
+}
+
+.msg-data .msg-value {
+  color: #63EDBC;
+  font-weight: 500;
+}
+
+/* 小屏幕适配 */
+@media (max-width: 600rpx) {
+  .mqtt-log-scroll {
+    max-height: 400rpx;
+  }
+  
+  .mqtt-message {
+    padding: 16rpx;
+  }
+  
+  .msg-time {
+    font-size: 20rpx;
+  }
+  
+  .msg-badge {
+    font-size: 18rpx;
+    padding: 2rpx 10rpx;
+  }
+  
+  .msg-label {
+    font-size: 22rpx;
+  }
+  
+  .msg-value {
+    font-size: 24rpx;
+  }
+}
+
+/* ========== MQTT配置表单样式 ========== */
+
+/* MQTT配置卡片 */
+.mqtt-config-card {
+  margin-bottom: 24rpx;
+}
+
+/* 配置表单 */
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+/* 表单项 */
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+/* 表单标签 */
+.form-label {
+  font-size: 28rpx;
+  color: #63EDBC;
+  font-weight: 500;
+}
+
+/* 表单输入框 */
+.form-input {
+  background-color: #2d3748;
+  border: 2rpx solid #4a5568;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #63EDBC;
+  background-color: #374151;
+}
+
+/* 📋 输入框和选择按钮组合 */
+.input-with-select {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.input-with-select .flex-1 {
+  flex: 1;
+}
+
+.select-btn {
+  width: 80rpx;
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8rpx;
+  border: 2rpx solid #667eea;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.select-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.2);
+}
+
+.select-btn .iconfont {
+  font-size: 32rpx;
+}
+
+/* 配置按钮组 */
+.config-buttons {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 8rpx;
+}
+
+/* 配置按钮基础样式 */
+.config-btn {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+/* 本地服务器按钮 */
+.btn-local {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+}
+
+.btn-local:not([disabled]):active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.btn-local[disabled] {
+  opacity: 0.5;
+  background: #4a5568;
+}
+
+/* 公共服务器按钮 */
+.btn-public {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: #ffffff;
+}
+
+.btn-public:not([disabled]):active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.btn-public[disabled] {
+  opacity: 0.5;
+  background: #4a5568;
+}
+
+/* 连接按钮 */
+.btn-connect {
+  background: linear-gradient(135deg, #63EDBC 0%, #4FD1C5 100%);
+  color: #1a202c;
+  font-weight: bold;
+}
+
+.btn-connect:not([disabled]):active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.btn-connect[disabled] {
+  opacity: 0.5;
+  background: #4a5568;
+  color: #a0aec0;
+}
+
+/* 断开连接按钮 */
+.btn-disconnect {
+  background: linear-gradient(135deg, #fc6c85 0%, #f5576c 100%);
+  color: #ffffff;
+}
+
+.btn-disconnect:not([disabled]):active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.btn-disconnect[disabled] {
+  opacity: 0.5;
+  background: #4a5568;
+  color: #a0aec0;
+}
+
+/* margin-top工具类 */
+.mt-16 {
+  margin-top: 16rpx;
+}

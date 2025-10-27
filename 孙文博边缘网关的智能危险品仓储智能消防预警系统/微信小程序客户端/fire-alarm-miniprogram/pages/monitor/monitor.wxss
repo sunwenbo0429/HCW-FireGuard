@@ -1,0 +1,634 @@
+/* pages/monitor/monitor.wxss - 监控页面样式 */
+
+.page-container {
+  background: linear-gradient(135deg, #172343 0%, #1e293b 50%, #182442 100%);
+}
+
+/* 控制面板 */
+.control-panel {
+  background-color: #1a202c;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #4a5568;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #63EDBC;
+}
+
+.status-display {
+  display: flex;
+  align-items: center;
+}
+
+.status-text {
+  font-size: 26rpx;
+  color: #e2e8f0;
+  font-weight: 500;
+  margin-left: 12rpx;
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+  flex-wrap: wrap;
+}
+
+.control-buttons .btn {
+  flex: 1;
+  min-width: 200rpx;
+  padding: 20rpx 32rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.control-settings {
+  background-color: #2d3748;
+  border-radius: 8rpx;
+  padding: 24rpx;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-label {
+  font-size: 26rpx;
+  color: #e2e8f0;
+  font-weight: 500;
+  min-width: 160rpx;
+}
+
+.interval-slider {
+  flex: 1;
+  margin: 0 24rpx;
+}
+
+.setting-value {
+  font-size: 24rpx;
+  color: #3182ce;
+  font-weight: bold;
+  min-width: 80rpx;
+  text-align: right;
+}
+
+/* 警报区域样式已移除（警报现在使用全局弹窗） */
+
+/* 图表区域 */
+.chart-section {
+  margin-bottom: 32rpx;
+}
+
+.chart-container {
+  background-color: #1a202c;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 600rpx;
+  background-color: #2d3748;
+  border-radius: 8rpx;
+  border: 2rpx solid #4a5568;
+}
+
+.chart-legend {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 16rpx;
+  background-color: #2d3748;
+  border-radius: 6rpx;
+  border: 1rpx solid #4a5568;
+}
+
+.legend-color {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.legend-label {
+  flex: 1;
+  font-size: 26rpx;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.legend-value {
+  font-size: 26rpx;
+  color: #3182ce;
+  font-weight: bold;
+}
+
+/* 传感器配置区域 */
+.sensor-config-section {
+  margin-bottom: 32rpx;
+}
+
+.config-tabs {
+  display: flex;
+  background-color: #2d3748;
+  border-radius: 8rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  border: 2rpx solid #4a5568;
+}
+
+.config-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 24rpx;
+  font-size: 26rpx;
+  color: #a0aec0;
+  border-radius: 6rpx;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.config-tab.active {
+  background-color: #3182ce;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4rpx 12rpx rgba(49, 130, 206, 0.3);
+}
+
+.sensor-config-panel {
+  background-color: #1a202c;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 32rpx;
+}
+
+.config-group {
+  space-y: 32rpx;
+}
+
+.config-item {
+  margin-bottom: 32rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #4a5568;
+}
+
+.config-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.config-label {
+  font-size: 26rpx;
+  color: #e2e8f0;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+/* 颜色选择 */
+.color-options {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 8rpx;
+  border: 4rpx solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.color-option.selected {
+  border-color: white;
+  box-shadow: 0 0 0 4rpx #3182ce, 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+  transform: scale(1.1);
+}
+
+/* 选择器样式 */
+.picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background-color: #2d3748;
+  border: 2rpx solid #4a5568;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #e2e8f0;
+}
+
+.picker-arrow {
+  color: #a0aec0;
+  font-weight: bold;
+}
+
+/* 滑块控制 */
+.width-control {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.width-control slider {
+  flex: 1;
+}
+
+.width-value {
+  font-size: 24rpx;
+  color: #3182ce;
+  font-weight: bold;
+  min-width: 60rpx;
+  text-align: right;
+}
+
+/* 统计区域 */
+.stats-section {
+  margin-bottom: 32rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280rpx, 1fr));
+  gap: 24rpx;
+}
+
+.stat-card {
+  background-color: #1a202c;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 2rpx solid #4a5568;
+}
+
+.stat-color {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+.stat-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.stat-content {
+  space-y: 16rpx;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #a0aec0;
+}
+
+.stat-value {
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.stat-value.current {
+  color: #3182ce;
+}
+
+.stat-value.max {
+  color: #e53e3e;
+}
+
+.stat-value.min {
+  color: #38a169;
+}
+
+.stat-value.avg {
+  color: #ed8936;
+}
+
+/* 导出区域 */
+.export-section {
+  margin-bottom: 32rpx;
+}
+
+.export-panel {
+  background-color: #1a202c;
+  border: 2rpx solid #4a5568;
+  border-radius: 12rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.export-info {
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.info-text {
+  display: block;
+  font-size: 26rpx;
+  color: #a0aec0;
+  margin-bottom: 8rpx;
+}
+
+.export-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 24rpx;
+}
+
+.export-buttons .btn {
+  flex: 1;
+  min-width: 240rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .control-buttons {
+    flex-direction: column;
+  }
+  
+  .control-buttons .btn {
+    width: 100%;
+    margin-bottom: 16rpx;
+  }
+  
+  .setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .interval-slider {
+    width: 100%;
+    margin: 16rpx 0;
+  }
+  
+  .config-tabs {
+    flex-direction: column;
+  }
+  
+  .config-tab {
+    margin-bottom: 8rpx;
+  }
+  
+  .color-options {
+    justify-content: center;
+  }
+  
+  .export-buttons {
+    flex-direction: column;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-canvas {
+    height: 500rpx;
+  }
+}
+
+/* 状态指示器增强 */
+.status-indicator.status-muted {
+  background-color: #4a5568;
+  box-shadow: none;
+}
+
+/* 动画增强 */
+.stat-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.legend-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* 触摸反馈 */
+.config-tab:active {
+  transform: scale(0.98);
+}
+
+.color-option:active {
+  transform: scale(0.9);
+}
+
+/* 警报动画 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4rpx);
+  }
+  75% {
+    transform: translateX(4rpx);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==================== 监控窗口警报样式 ==================== */
+
+/* 监控窗口警报容器 */
+.monitor-alarms-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 15rpx;
+  margin-top: 20rpx;
+  padding: 0 10rpx;
+}
+
+/* 单个监控窗口 */
+.monitor-alarm-window {
+  flex: 1;
+  border: 3rpx solid #4a5568;
+  border-radius: 12rpx;
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+/* 警报激活状态 */
+.monitor-alarm-window.alarm-active {
+  animation: pulse-border 1.5s ease-in-out infinite;
+  box-shadow: 0 0 20rpx rgba(255, 0, 0, 0.5);
+}
+
+/* 边框脉冲动画 */
+@keyframes pulse-border {
+  0%, 100% {
+    box-shadow: 0 0 20rpx rgba(255, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30rpx rgba(255, 0, 0, 0.8);
+  }
+}
+
+/* 窗口标题栏 */
+.alarm-window-header {
+  padding: 10rpx 15rpx;
+  background-color: #2d3748;
+  transition: background-color 0.3s ease;
+}
+
+.alarm-window-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  display: block;
+}
+
+/* 窗口内容区 */
+.alarm-window-content {
+  padding: 15rpx;
+  min-height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 警报显示 */
+.alarm-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  animation: shake 0.5s ease-in-out;
+}
+
+.alarm-icon {
+  font-size: 40rpx;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.alarm-message {
+  font-size: 22rpx;
+  color: #ffffff;
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.alarm-value {
+  font-size: 20rpx;
+  color: #ffd700;
+  font-weight: bold;
+  margin-top: 5rpx;
+}
+
+/* 正常状态显示 */
+.alarm-normal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.normal-icon {
+  font-size: 36rpx;
+  opacity: 0.6;
+}
+
+.normal-text {
+  font-size: 24rpx;
+  color: #68d391;
+  font-weight: bold;
+  opacity: 0.8;
+}
+
+/* 抖动动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5rpx); }
+  20%, 40%, 60%, 80% { transform: translateX(5rpx); }
+}
+
+/* 弹跳动画 */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10rpx);
+  }
+}

@@ -1,0 +1,64 @@
+/* ================ 全局样式 ================ */
+/* 主背景：粉白色 */
+QWidget {
+    background-color: #FAF0F5; /* 粉白色，可根据需求调整色调 */
+    font-family: "Microsoft YaHei", sans-serif; /* 适配中文字体 */
+}
+
+/* ================ 按钮样式（微信绿+交互反馈） ================ */
+QPushButton {
+    background-color: #28C168;  /* 微信主题绿 */
+    color: #FFFFFF;             /* 白色文字 */
+    border: none;               /* 去默认边框 */
+    border-radius: 6px;         /* 柔和圆角 */
+    padding: 8px 16px;          /* 舒适内边距 */
+    font-size: 14px;            /* 清晰字号 */
+    transition: all 0.2s ease;  /* 动画过渡，让交互更丝滑 */
+}
+
+/* 鼠标悬浮：按钮微亮 + 上浮效果 */
+QPushButton:hover {
+    background-color: #26B360;  /* 深一点的绿色 */
+    transform: translateY(-1px);/* 轻微上浮，更有层次感 */
+}
+
+/* 鼠标按下：按钮加深 + 下沉效果 */
+QPushButton:pressed {
+    background-color: #239E54;  /* 更深的绿色 */
+    transform: translateY(1px); /* 轻微下沉，模拟按压 */
+}
+
+/* ================ 子Widget容器（卡片化设计） ================ */
+/* 适配界面中的 widget_3/widget_2 等容器 */
+QWidget#widget_3,
+QWidget#widget_2,
+QWidget#widget_5,
+QWidget#widget_4 {
+    background-color: #FFFFFF;  /* 白色卡片背景 */
+    border-radius: 8px;         /* 卡片圆角 */
+    border: 1px solid #ECECEC;  /* 浅灰边框区分层次 */
+    padding: 12px;              /* 内边距，让内容呼吸 */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* 轻微阴影，增强立体 */
+}
+
+/* ================ 标签样式 ================ */
+QLabel {
+    color: #333333;             /* 深灰文字更清晰 */
+    font-size: 14px;            /* 统一基础字号 */
+}
+
+/* 标题标签（可在Designer中给重要标签设objectName="titleLabel"） */
+QLabel#titleLabel {
+    font-size: 16px;
+    font-weight: bold;
+    color: #222222;
+    margin-bottom: 8px;         /* 与下方内容保持间距 */
+}
+
+/* ================ 高级细节优化 ================ */
+/* 若有禁用态组件，可补充样式 */
+QWidget:disabled,
+QLabel:disabled,
+QPushButton:disabled {
+    opacity: 0.7;               /* 禁用时透明度降低 */
+}

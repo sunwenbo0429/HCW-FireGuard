@@ -1,0 +1,132 @@
+/* 全局样式设置 */
+QWidget {
+    font-size: 18px;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+}
+
+/* 主窗口背景 */
+QWidget#myMessage {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #e6f7ff, stop: 1 #ffffff);
+}
+
+
+/* 标签样式 */
+QLabel#label_rev_video,
+QLabel#label_video,
+QLabel#label_number {
+    color: #0066cc;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* 文本浏览器 */
+QTextBrowser#textBrowser {
+    background-color: white;
+    border: 2px solid #99ccff;
+    border-radius: 8px;
+    padding: 10px;
+    color: #003366;
+}
+
+/* 文本编辑框 */
+QTextEdit#textEdit {
+    background-color: white;
+    border: 2px solid #99ccff;
+    border-radius: 8px;
+    padding: 10px;
+    color: #003366;
+}
+
+/* 组合框 */
+QComboBox#comboBox_font,
+QComboBox#comboBox_fontsize {
+    background-color: white;
+    border: 2px solid #99ccff;
+    border-radius: 5px;
+    padding: 5px;
+    color: #003366;
+    min-height: 30px;
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 25px;
+    border-left-width: 1px;
+    border-left-color: #99ccff;
+    border-left-style: solid;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #99ccff, stop: 1 #66aaff);
+}
+
+QComboBox QAbstractItemView {
+    background: white;
+    selection-background-color: #99ccff;
+}
+
+/* 按钮通用样式 */
+QPushButton {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #4da6ff, stop: 1 #0080ff);
+    border: 1px solid #0066cc;
+    color: white;
+    border-radius: 6px;
+    padding: 5px;
+    font-weight: bold;
+    min-height: 30px;
+    min-width: 80px;
+}
+
+QPushButton:hover {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #66b3ff, stop: 1 #0099ff);
+}
+
+QPushButton:pressed {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #0066cc, stop: 1 #004d99);
+}
+
+/* 特定按钮图标设置 */
+QPushButton#pushButton {
+    /* 请替换为实际图片路径 */
+    image: url(:/images/button1.png);
+}
+
+QPushButton#pushButton_2 {
+    image: url(:/images/button2.png);
+}
+
+QPushButton#pushButton_4 {
+    image: url(:/images/button4.png);
+}
+
+QPushButton#pushButton_5 {
+    image: url(:/images/button5.png);
+}
+
+QPushButton#pushButton_stop_video {
+    image: url(:/images/stop_video.png);
+}
+
+QPushButton#pushButton_voice_end {
+    image: url(:/images/voice_end.png);
+}
+
+QPushButton#pushButton_exit {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #ff6666, stop: 1 #ff3333);
+    image: url(:/images/exit.png);
+}
+
+QPushButton#pushButton_send {
+    background: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                stop: 0 #66cc66, stop: 1 #33cc33);
+    image: url(:/images/send.png);
+}
+

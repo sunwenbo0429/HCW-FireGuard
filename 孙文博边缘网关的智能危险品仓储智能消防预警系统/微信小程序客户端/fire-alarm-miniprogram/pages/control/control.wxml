@@ -1,0 +1,279 @@
+<!--pages/control/control.wxml - 图形显示控制页面-->
+
+<view class="page-container">
+  <view class="container">
+    <!-- 页面标题 -->
+    <view class="page-title animate-fadeIn">
+      图形显示 - 三级响应控制系统
+    </view>
+
+    <!-- 监控显示器区域 -->
+    <view class="monitor-section">
+      <view class="section-title">监控显示器</view>
+      
+      <view class="grid">
+        <!-- 警报显示器1 -->
+        <view class="monitor-panel {{systemStatus.alarmLevel >= 1 ? 'alarm-active' : ''}}" data-id="alarm1">
+          <view class="monitor-header">
+            <text class="monitor-title">警报显示器</text>
+          </view>
+          <view class="monitor-display">
+            <view class="status-indicator status-{{systemStatus.alarmLevel >= 1 ? 'danger' : 'normal'}}"></view>
+            <view class="monitor-status">
+              <text class="status-text">{{systemStatus.alarmLevel >= 1 ? '警报激活' : '系统正常'}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 警报显示器2 -->
+        <view class="monitor-panel {{systemStatus.alarmLevel >= 2 ? 'alarm-active' : ''}}" data-id="alarm2">
+          <view class="monitor-header">
+            <text class="monitor-title">警报显示器</text>
+          </view>
+          <view class="monitor-display">
+            <view class="status-indicator status-{{systemStatus.alarmLevel >= 2 ? 'danger' : 'normal'}}"></view>
+            <view class="monitor-status">
+              <text class="status-text">{{systemStatus.alarmLevel >= 2 ? '高级警报' : '系统正常'}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 储罐内温度显示器 -->
+        <view class="monitor-panel {{systemStatus.temperature > 60 ? 'warning-active' : ''}}" data-id="temperature">
+          <view class="monitor-header">
+            <text class="monitor-title">储罐内温度显示器</text>
+          </view>
+          <view class="monitor-display">
+            <view class="temp-value">{{systemStatus.temperature || '--'}}°C</view>
+            <view class="monitor-status">
+              <text class="status-text">{{temperatureStatus}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 三级响应控制区域 -->
+    <view class="control-section">
+      <!-- 一级响应 -->
+      <view class="response-panel level-1 {{responseStates.level1.active ? 'active-level' : ''}}"
+            bindlongpress="resetResponseLevel" data-level="level1">
+        <view class="response-header">
+          <view class="level-indicator">1</view>
+          <text class="response-title">一级响应：</text>
+          <view class="response-status">
+            <view class="status-badge {{responseStates.level1.active ? 'active' : 'inactive'}}">
+              <text class="status-text">{{responseStates.level1.active ? '激活' : '待命'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="control-group">
+          <!-- 打开警报灯 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level1.alarmLight ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level1" data-control="alarmLight">
+              打开警报灯
+            </button>
+            <switch-button 
+              checked="{{controlStates.level1.alarmLight}}"
+              bindchange="onSwitchChange"
+              data-level="level1" 
+              data-control="alarmLight">
+            </switch-button>
+          </view>
+          
+          <!-- 上传警报 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level1.uploadAlarm ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level1" data-control="uploadAlarm">
+              上传警报
+            </button>
+            <switch-button 
+              checked="{{controlStates.level1.uploadAlarm}}"
+              bindchange="onSwitchChange"
+              data-level="level1" 
+              data-control="uploadAlarm">
+            </switch-button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 二级响应 -->
+      <view class="response-panel level-2 {{responseStates.level2.active ? 'active-level' : ''}}"
+            bindlongpress="resetResponseLevel" data-level="level2">
+        <view class="response-header">
+          <view class="level-indicator">2</view>
+          <text class="response-title">二级响应：</text>
+          <view class="response-status">
+            <view class="status-badge {{responseStates.level2.active ? 'active' : 'inactive'}}">
+              <text class="status-text">{{responseStates.level2.active ? '激活' : '待命'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="control-group">
+          <!-- 关闭通风 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level2.closeVentilation ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level2" data-control="closeVentilation">
+              关闭通风
+            </button>
+            <switch-button 
+              checked="{{controlStates.level2.closeVentilation}}"
+              bindchange="onSwitchChange"
+              data-level="level2" 
+              data-control="closeVentilation">
+            </switch-button>
+          </view>
+          
+          <!-- 关闭输送管道 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level2.closePipeline ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level2" data-control="closePipeline">
+              关闭输送管道
+            </button>
+            <switch-button 
+              checked="{{controlStates.level2.closePipeline}}"
+              bindchange="onSwitchChange"
+              data-level="level2" 
+              data-control="closePipeline">
+            </switch-button>
+          </view>
+          
+          <!-- 报警 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level2.alarm ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level2" data-control="alarm">
+              报警
+            </button>
+            <switch-button 
+              checked="{{controlStates.level2.alarm}}"
+              bindchange="onSwitchChange"
+              data-level="level2" 
+              data-control="alarm">
+            </switch-button>
+          </view>
+          
+          <!-- 开启灭火器 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level2.fireExtinguisher ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level2" data-control="fireExtinguisher">
+              开启灭火器
+            </button>
+            <switch-button 
+              checked="{{controlStates.level2.fireExtinguisher}}"
+              bindchange="onSwitchChange"
+              data-level="level2" 
+              data-control="fireExtinguisher">
+            </switch-button>
+          </view>
+        </view>
+      </view>
+
+      <!-- 三级响应 -->
+      <view class="response-panel level-3 {{responseStates.level3.active ? 'active-level' : ''}}"
+            bindlongpress="resetResponseLevel" data-level="level3">
+        <view class="response-header">
+          <view class="level-indicator">3</view>
+          <text class="response-title">三级响应：</text>
+          <view class="response-status">
+            <view class="status-badge {{responseStates.level3.active ? 'active' : 'inactive'}}">
+              <text class="status-text">{{responseStates.level3.active ? '激活' : '待命'}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="control-group">
+          <!-- 打开警报器 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level3.alarmSound ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level3" data-control="alarmSound">
+              打开警报器
+            </button>
+            <switch-button 
+              checked="{{controlStates.level3.alarmSound}}"
+              bindchange="onSwitchChange"
+              data-level="level3" 
+              data-control="alarmSound">
+            </switch-button>
+          </view>
+          
+          <!-- 打开警报灯 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level3.alarmLight ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level3" data-control="alarmLight">
+              打开警报灯
+            </button>
+            <switch-button 
+              checked="{{controlStates.level3.alarmLight}}"
+              bindchange="onSwitchChange"
+              data-level="level3" 
+              data-control="alarmLight">
+            </switch-button>
+          </view>
+          
+          <!-- 打开警报震动 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level3.alarmVibration ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level3" data-control="alarmVibration">
+              打开警报震动
+            </button>
+            <switch-button 
+              checked="{{controlStates.level3.alarmVibration}}"
+              bindchange="onSwitchChange"
+              data-level="level3" 
+              data-control="alarmVibration">
+            </switch-button>
+          </view>
+          
+          <!-- 加大灭火器 -->
+          <view class="control-item">
+            <button class="control-btn {{controlStates.level3.enhanceExtinguisher ? 'active' : ''}}"
+                    bindtap="toggleControl" data-level="level3" data-control="enhanceExtinguisher">
+              加大灭火器
+            </button>
+            <switch-button 
+              checked="{{controlStates.level3.enhanceExtinguisher}}"
+              bindchange="onSwitchChange"
+              data-level="level3" 
+              data-control="enhanceExtinguisher">
+            </switch-button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快速操作区域 -->
+    <view class="quick-actions-section">
+      <view class="section-title">快速操作</view>
+      
+      <view class="action-buttons">
+        <button class="btn btn-danger" bindtap="emergencyStop">
+          紧急停止
+        </button>
+        <button class="btn btn-warning" bindtap="resetAllControls">
+          重置所有
+        </button>
+        <button class="btn btn-primary" bindtap="autoResponse">
+          自动响应
+        </button>
+      </view>
+    </view>
+
+    <!-- 操作提示 -->
+    <view class="tips-section">
+      <view class="tips-card">
+        <view class="tips-header">
+          <text class="tips-title">操作提示</text>
+        </view>
+        <view class="tips-content">
+          <view class="tip-item">• 点击按钮或开关可切换控制状态</view>
+          <view class="tip-item">• 长按响应面板标题可重置该级别所有控制</view>
+          <view class="tip-item">• 紧急停止将立即关闭所有控制项</view>
+          <view class="tip-item">• 自动响应会根据当前警报级别激活对应控制</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

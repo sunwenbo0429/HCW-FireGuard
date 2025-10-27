@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>危险品仓储智能消防预警系统</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 使用MQTT.js库 - 真实的MQTT WebSocket客户端 -->
+    <script src="https://unpkg.com/mqtt@5.3.5/dist/mqtt.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 主标题栏 -->
+        <header class="header">
+            <h1 class="main-title">危险品仓储智能消防预警系统控制面板</h1>
+        </header>
+
+        <!-- 导航按钮区域 -->
+        <nav class="navigation">
+            <button id="btn-graphics" class="nav-button active">图形显示</button>
+            <button id="btn-data" class="nav-button">数据显示</button>
+        </nav>
+
+        <!-- MQTT连接控制面板 -->
+        <div class="mqtt-connection-panel">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle;">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                MQTT连接控制
+            </h3>
+            <div class="mqtt-config">
+                <div class="config-row">
+                    <label for="mqtt-host">服务器:</label>
+                    <input type="text" id="mqtt-host" value="120.55.7.128" placeholder="broker.emqx.io">
+                </div>
+                <div class="config-row">
+                    <label for="mqtt-port">端口:</label>
+                    <input type="number" id="mqtt-port" value="8083" placeholder="8083">
+                </div>
+                <div class="config-row">
+                    <label for="mqtt-username">用户名:</label>
+                    <input type="text" id="mqtt-username" value="MQTT1" placeholder="可选">
+                </div>
+                <div class="config-row">
+                    <label for="mqtt-password">密码:</label>
+                    <input type="password" id="mqtt-password" value="123456" placeholder="可选">
+                </div>
+                <button id="btn-mqtt-connect" class="mqtt-btn connect-btn">连接</button>
+                <button id="btn-mqtt-disconnect" class="mqtt-btn disconnect-btn" disabled>断开</button>
+                <span id="mqtt-status" class="mqtt-status">未连接</span>
+            </div>
+            
+            <!-- MQTT消息日志 -->
+            <div class="mqtt-log-section">
+                <h4>📝 消息日志</h4>
+                <div id="mqtt-message-log" class="message-log"></div>
+            </div>
+
+            <!-- MQTT测试功能区 -->
+            <div class="mqtt-test-section">
+                <h4>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle;">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    </svg>
+                    连接测试
+                </h4>
+                
+                <!-- 快速测试按钮 -->
+                <div class="test-buttons">
+                    <button class="test-btn" id="btn-test-connection" onclick="testConnection()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        测试连接
+                    </button>
+                    <button class="test-btn" id="btn-test-publish" onclick="testPublish()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        测试发送
+                    </button>
+                    <button class="test-btn" id="btn-test-display" onclick="testInputDisplay()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        测试显示
+                    </button>
+                    <button class="test-btn" id="btn-clear-test" onclick="clearTestResults()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        清除结果
+                    </button>
+                </div>
+
+                <!-- 自定义发送测试区 -->
+                <div class="custom-publish-section">
+                    <h4>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle;">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        自定义消息发送
+                    </h4>
+                    <div class="custom-publish-inputs">
+                        <div class="input-group">
+                            <label for="custom-topic">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                主题 (Topic):
+                            </label>
+                            <input type="text" 
+                                   id="custom-topic" 
+                                   class="custom-input" 
+                                   placeholder="例如: fire_alarm/temperature"
+                                   value="fire_alarm/test">
+                        </div>
+                        <div class="input-group">
+                            <label for="custom-message">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                消息 (Message):
+                            </label>
+                            <input type="text" 
+                                   id="custom-message" 
+                                   class="custom-input" 
+                                   placeholder="例如: {&quot;value&quot;: 25.5} 或 ON/OFF"
+                                   value="Hello MQTT!">
+                        </div>
+                        <button class="send-custom-btn" onclick="sendCustomMessage()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                            发送自定义消息
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 测试结果显示 -->
+                <div class="test-results" id="test-results"></div>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 图形显示界面 -->
+            <section id="graphics-view" class="view-container active">
+                <!-- 监控显示器区域 -->
+                <div class="monitor-section">
+                    <!-- 警报显示器1 -->
+                    <div class="monitor-panel">
+                        <div class="monitor-header">
+                            <h3>一级警报显示器</h3>
+                        </div>
+                        <div class="monitor-display alarm-display-1" id="alarm-display-1">
+                            <div class="status-indicator"></div>
+                            <p class="status-text">系统正常</p>
+                        </div>
+                    </div>
+
+                    <!-- 警报显示器2 -->
+                    <div class="monitor-panel">
+                        <div class="monitor-header">
+                            <h3>二级警报显示器</h3>
+                        </div>
+                        <div class="monitor-display alarm-display-2" id="alarm-display-2">
+                            <div class="status-indicator"></div>
+                            <p class="status-text">系统正常</p>
+                        </div>
+                    </div>
+
+                    <!-- 储罐温度显示器 -->
+                    <div class="monitor-panel">
+                        <div class="monitor-header">
+                            <h3>储罐内温度显示器</h3>
+                        </div>
+                        <div class="monitor-display temp-display" id="temp-display">
+                            <div class="temp-value" id="temp-monitor-value">--</div>
+                            <div class="temp-unit">°C</div>
+                            <div class="trend-indicator" id="temp-trend">
+                                <span class="trend-icon">→</span>
+                                <span class="trend-text">稳定</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 三级警报显示器 -->
+                    <div class="monitor-panel">
+                        <div class="monitor-header">
+                            <h3>三级警报显示器</h3>
+                        </div>
+                        <div class="monitor-display alarm-display-3" id="alarm-display-3">
+                            <div class="status-indicator"></div>
+                            <p class="status-text">系统正常</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 响应控制区域 -->
+                <div class="control-section">
+                    <!-- 一级响应 -->
+                    <div class="response-panel level-1">
+                        <div class="response-header">
+                            <h4>一级响应：</h4>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="alarm-light-1">打开警报灯</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-1" data-command="open_alarm_light">
+                                <label for="switch-1" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="upload-alarm">上传警报</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-2" data-command="upload_alarm">
+                                <label for="switch-2" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <!-- 命令日志 -->
+                        <div class="command-log-box">
+                            <h5>命令日志</h5>
+                            <div class="command-log-list" id="log-level-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- 二级响应 -->
+                    <div class="response-panel level-2">
+                        <div class="response-header">
+                            <h4>二级响应：</h4>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="close-ventilation">关闭通风</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-3" data-command="close_ventilation">
+                                <label for="switch-3" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="close-pipeline">关闭输送管道</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-4" data-command="close_pipeline">
+                                <label for="switch-4" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="alarm">二级响应报警</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-5" data-command="open_secondary_alarm">
+                                <label for="switch-5" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="fire-extinguisher">开启灭火器</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-6" data-command="open_fire_extinguisher">
+                                <label for="switch-6" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <!-- 命令日志 -->
+                        <div class="command-log-box">
+                            <h5>命令日志</h5>
+                            <div class="command-log-list" id="log-level-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- 三级响应 -->
+                    <div class="response-panel level-3">
+                        <div class="response-header">
+                            <h4>三级响应：</h4>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="alarm-sound">打开三级报警器</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-7" data-command="open_tertiary_alarm">
+                                <label for="switch-7" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="alarm-light-3">打开三级报警灯</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-8" data-command="open_tertiary_light">
+                                <label for="switch-8" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="alarm-vibration">打开警报震动</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-9" data-command="open_alarm_vibration">
+                                <label for="switch-9" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="control-btn" data-action="enhance-extinguisher">加大灭火器</button>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="switch-10" data-command="increase_fire_extinguisher">
+                                <label for="switch-10" class="switch-label"></label>
+                            </div>
+                        </div>
+                        <!-- 命令日志 -->
+                        <div class="command-log-box">
+                            <h5>命令日志</h5>
+                            <div class="command-log-list" id="log-level-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数据显示界面 -->
+            <section id="data-view" class="view-container">
+                <div class="data-monitoring">
+                    <div class="monitoring-header">
+                        <h2>智能传感器数据实时监控</h2>
+                    </div>
+
+                    <!-- 控制按钮区域 -->
+                    <div class="chart-controls">
+                        <button id="btn-start" class="chart-btn start-btn">开始</button>
+                        <button id="btn-stop" class="chart-btn stop-btn">停止</button>
+                        <button id="btn-reset" class="chart-btn reset-btn">重置</button>
+                        <div class="mode-toggle">
+                            <label>
+                                <input type="checkbox" id="mqtt-mode-toggle" checked>
+                                <span>MQTT数据模式</span>
+                            </label>
+                        </div>
+                        <div class="interval-control">
+                            <label for="interval-input">间隔:</label>
+                            <input type="number" id="interval-input" min="50" max="2000" step="50" value="100">
+                            <span>ms</span>
+                        </div>
+                        <div class="status-display">
+                            <span id="status-text">状态: 已停止</span>
+                        </div>
+                    </div>
+
+                    <!-- 图表显示区域 -->
+                    <div class="chart-container">
+                        <canvas id="sensorChart"></canvas>
+                    </div>
+
+                    <!-- 传感器控制面板 -->
+                    <div class="sensor-controls">
+                        <div class="sensor-group">
+                            <h4>温度传感器</h4>
+                            <div class="control-row">
+                                <label>颜色:</label>
+                                <input type="color" id="temp-color" value="#ff0000">
+                                <button class="color-btn" id="temp-color-btn">选择颜色</button>
+                            </div>
+                            <div class="control-row">
+                                <label>样式:</label>
+                                <select id="temp-style">
+                                    <option value="solid">实线</option>
+                                    <option value="dashed">虚线</option>
+                                    <option value="dotted">点线</option>
+                                    <option value="dashdot">点划线</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>宽度:</label>
+                                <input type="number" id="temp-width" min="1" max="10" value="2">
+                            </div>
+                        </div>
+
+                        <div class="sensor-group">
+                            <h4>湿度传感器</h4>
+                            <div class="control-row">
+                                <label>颜色:</label>
+                                <input type="color" id="humidity-color" value="#00ff00">
+                                <button class="color-btn" id="humidity-color-btn">选择颜色</button>
+                            </div>
+                            <div class="control-row">
+                                <label>样式:</label>
+                                <select id="humidity-style">
+                                    <option value="solid">实线</option>
+                                    <option value="dashed">虚线</option>
+                                    <option value="dotted">点线</option>
+                                    <option value="dashdot">点划线</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>宽度:</label>
+                                <input type="number" id="humidity-width" min="1" max="10" value="2">
+                            </div>
+                        </div>
+
+                        <div class="sensor-group">
+                            <h4>TVOC传感器</h4>
+                            <div class="control-row">
+                                <label>颜色:</label>
+                                <input type="color" id="tvoc-color" value="#0000ff">
+                                <button class="color-btn" id="tvoc-color-btn">选择颜色</button>
+                            </div>
+                            <div class="control-row">
+                                <label>样式:</label>
+                                <select id="tvoc-style">
+                                    <option value="solid">实线</option>
+                                    <option value="dashed">虚线</option>
+                                    <option value="dotted">点线</option>
+                                    <option value="dashdot">点划线</option>
+                                </select>
+                            </div>
+                            <div class="control-row">
+                                <label>宽度:</label>
+                                <input type="number" id="tvoc-width" min="1" max="10" value="2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/mqtt-client.js"></script>
+    <script src="js/chart-monitor.js"></script>
+    <script src="js/control-panel.js"></script>
+    <script src="js/alarm-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/mqtt-integration.js"></script>
+</body>
+</html>

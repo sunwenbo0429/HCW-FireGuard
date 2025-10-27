@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>widget3</class>
+ <widget class="QWidget" name="widget3">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>819</width>
+    <height>561</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QWidget" name="widget_tu1" native="true">
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <item>
+       <widget class="QLabel" name="label_title">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>45</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>智能传感器数据实时监控</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="widget_controls_buttons" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>50</height>
+         </size>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+         <item>
+          <spacer name="horizontalSpacer_left">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_start">
+           <property name="minimumSize">
+            <size>
+             <width>60</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>开始</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_stop">
+           <property name="minimumSize">
+            <size>
+             <width>60</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>停止</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_reset">
+           <property name="minimumSize">
+            <size>
+             <width>60</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>重置</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_interval">
+           <property name="text">
+            <string>间隔:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spinBox_interval">
+           <property name="minimumSize">
+            <size>
+             <width>70</width>
+             <height>30</height>
+            </size>
+           </property>
+           <property name="suffix">
+            <string>ms</string>
+           </property>
+           <property name="minimum">
+            <number>50</number>
+           </property>
+           <property name="maximum">
+            <number>2000</number>
+           </property>
+           <property name="singleStep">
+            <number>50</number>
+           </property>
+           <property name="value">
+            <number>100</number>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="label_status">
+           <property name="text">
+            <string>状态: 已停止</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_right">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="label_tu01">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>320</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>TextLabel</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBox_control">
+        <property name="title">
+         <string>折线属性控制面板</string>
+        </property>
+        <layout class="QHBoxLayout" name="horizontalLayout_main">
+         <item>
+          <widget class="QGroupBox" name="groupBox_line1">
+           <property name="title">
+            <string>温度传感器</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_line1">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_color1">
+              <item>
+               <widget class="QLabel" name="label_color1">
+                <property name="text">
+                 <string>颜色:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="pushButton_color1">
+                <property name="text">
+                 <string>选择颜色</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_style1">
+              <item>
+               <widget class="QLabel" name="label_style1">
+                <property name="text">
+                 <string>样式:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboBox_style1">
+                <item>
+                 <property name="text">
+                  <string>实线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>虚线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>点线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>点划线</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_width1">
+              <item>
+               <widget class="QLabel" name="label_width1">
+                <property name="text">
+                 <string>宽度:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QSpinBox" name="spinBox_width1">
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>10</number>
+                </property>
+                <property name="value">
+                 <number>2</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="groupBox_line2">
+           <property name="title">
+            <string>湿度传感器</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_line2">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_color2">
+              <item>
+               <widget class="QLabel" name="label_color2">
+                <property name="text">
+                 <string>颜色:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="pushButton_color2">
+                <property name="text">
+                 <string>选择颜色</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_style2">
+              <item>
+               <widget class="QLabel" name="label_style2">
+                <property name="text">
+                 <string>样式:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboBox_style2">
+                <item>
+                 <property name="text">
+                  <string>实线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>虚线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>点线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>点划线</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_width2">
+              <item>
+               <widget class="QLabel" name="label_width2">
+                <property name="text">
+                 <string>宽度:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QSpinBox" name="spinBox_width2">
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>10</number>
+                </property>
+                <property name="value">
+                 <number>2</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QGroupBox" name="groupBox_line3">
+           <property name="title">
+            <string>三合一传感器</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_line3">
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_color3">
+              <item>
+               <widget class="QLabel" name="label_color3">
+                <property name="text">
+                 <string>颜色:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="pushButton_color3">
+                <property name="text">
+                 <string>选择颜色</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_style3">
+              <item>
+               <widget class="QLabel" name="label_style3">
+                <property name="text">
+                 <string>样式:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QComboBox" name="comboBox_style3">
+                <item>
+                 <property name="text">
+                  <string>实线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>虚线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>点线</string>
+                 </property>
+                </item>
+                <item>
+                 <property name="text">
+                  <string>点划线</string>
+                 </property>
+                </item>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="horizontalLayout_width3">
+              <item>
+               <widget class="QLabel" name="label_width3">
+                <property name="text">
+                 <string>宽度:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QSpinBox" name="spinBox_width3">
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>10</number>
+                </property>
+                <property name="value">
+                 <number>2</number>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

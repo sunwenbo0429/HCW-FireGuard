@@ -1,0 +1,331 @@
+<!--pages/index/index.wxml - 智能消防预警系统首页-->
+
+<wxs module="utils">
+  var formatMessageTime = function(timestamp) {
+    if (!timestamp) return '';
+    var date = getDate(timestamp);
+    
+    var month = date.getMonth() + 1;
+    var day = date.getDate();
+    var hour = date.getHours();
+    var minute = date.getMinutes();
+    var second = date.getSeconds();
+    
+    month = month < 10 ? '0' + month : '' + month;
+    day = day < 10 ? '0' + day : '' + day;
+    hour = hour < 10 ? '0' + hour : '' + hour;
+    minute = minute < 10 ? '0' + minute : '' + minute;
+    second = second < 10 ? '0' + second : '' + second;
+    
+    return '[' + month + '-' + day + ' ' + hour + ':' + minute + ':' + second + ']';
+  };
+  
+  module.exports = {
+    formatMessageTime: formatMessageTime
+  };
+</wxs>
+
+<view class="page-container">
+  <view class="container">
+    <!-- 系统标题 -->
+    <view class="page-title animate-fadeIn">
+      危险品仓储智能消防预警系统
+    </view>
+
+    <!-- MQTT服务器配置 -->
+    <view class="card animate-fadeIn mqtt-config-card">
+      <view class="card-header">
+        <text class="card-title">🔧 MQTT服务器配置</text>
+        <view class="flex-center">
+          <view class="status-indicator status-{{mqttConnected ? 'normal' : 'danger'}}"></view>
+          <text class="text-sm">{{mqttConnected ? '已连接' : '未连接'}}</text>
+        </view>
+      </view>
+      
+      <view class="card-content">
+        <view class="config-form">
+          <view class="form-item">
+            <text class="form-label">服务器地址</text>
+            <view class="input-with-select">
+              <input 
+                class="form-input flex-1" 
+                value="{{mqttHost}}" 
+                bindinput="onMqttHostInput" 
+                placeholder="120.55.7.128"/>
+              <picker mode="selector" range="{{serverOptions}}" bindchange="onServerSelect" disabled="{{mqttConnected}}">
+                <view class="select-btn">
+                  <text class="iconfont">📋</text>
+                </view>
+              </picker>
+            </view>
+          </view>
+          
+          <view class="form-item">
+            <text class="form-label">端口号</text>
+            <input 
+              class="form-input" 
+              type="number"
+              value="{{mqttPort}}" 
+              bindinput="onMqttPortInput" 
+              placeholder="8083"/>
+          </view>
+          
+          <view class="form-item">
+            <text class="form-label">WebSocket路径</text>
+            <input 
+              class="form-input" 
+              value="{{mqttPath}}" 
+              bindinput="onMqttPathInput" 
+              placeholder="/mqtt"/>
+          </view>
+          
+          <view class="config-buttons">
+            <button class="config-btn btn-local" bindtap="useLocalServer" disabled="{{mqttConnected}}">使用本地服务器</button>
+            <button class="config-btn btn-public" bindtap="usePublicServer" disabled="{{mqttConnected}}">使用公共服务器</button>
+          </view>
+          
+          <view class="config-buttons mt-16">
+            <button 
+              class="config-btn btn-connect" 
+              bindtap="connectMqtt" 
+              disabled="{{mqttConnected || mqttConnecting}}">
+              {{mqttConnecting ? '连接中...' : '连接'}}
+            </button>
+            <button 
+              class="config-btn btn-disconnect" 
+              bindtap="disconnectMqtt" 
+              disabled="{{!mqttConnected}}">
+              断开连接
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 系统状态总览 -->
+    <view class="card animate-fadeIn">
+      <view class="card-header">
+        <text class="card-title">系统状态总览</text>
+        <view class="flex-center">
+          <view class="status-indicator status-{{mqttConnected ? 'normal' : 'danger'}}"></view>
+          <text class="text-sm">{{mqttConnected ? '在线' : '离线'}}</text>
+        </view>
+      </view>
+      
+      <view class="card-content">
+        <view class="status-grid">
+          <view class="status-item">
+            <view class="status-value text-info font-bold">{{systemStatus.temperature}}°C</view>
+            <view class="status-label text-muted">环境温度</view>
+          </view>
+          <view class="status-item">
+            <view class="status-value text-info font-bold">{{systemStatus.humidity}}%</view>
+            <view class="status-label text-muted">环境湿度</view>
+          </view>
+          <view class="status-item">
+            <view class="status-value text-info font-bold">{{systemStatus.tvoc}}</view>
+            <view class="status-label text-muted">TVOC值(/50mg/m³)</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 警报级别显示 -->
+    <view class="card animate-fadeIn">
+      <view class="card-header">
+        <text class="card-title">当前警报级别</text>
+        <view class="alarm-badge alarm-level-{{systemStatus.alarmLevel}}">
+          {{alarmLevelText[systemStatus.alarmLevel]}}
+        </view>
+      </view>
+      
+      <view class="card-content" wx:if="{{systemStatus.alarmLevel > 0}}">
+        <view class="alarm-message {{systemStatus.alarmLevel >= 3 ? 'animate-shake' : ''}}">
+          <text class="text-warning">{{alarmMessages[systemStatus.alarmLevel]}}</text>
+        </view>
+        <view class="alarm-actions mt-16">
+          <button class="btn btn-danger btn-small" bindtap="handleEmergencyResponse">
+            紧急处理
+          </button>
+          <button class="btn btn-warning btn-small ml-16" bindtap="acknowledgeAlarm">
+            确认警报
+          </button>
+        </view>
+      </view>
+      
+      <view class="card-content" wx:else>
+        <view class="flex-center">
+          <text class="text-success">系统运行正常，所有指标在安全范围内</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能导航卡片 -->
+    <view class="nav-section">
+      <view class="section-title">功能导航</view>
+      
+      <view class="nav-grid">
+        <!-- 图形显示导航 -->
+        <view class="nav-card" bindtap="navigateToControl">
+          <view class="nav-icon">
+            <text class="nav-icon-text">🎛️</text>
+          </view>
+          <view class="nav-content">
+            <view class="nav-title">图形显示</view>
+            <view class="nav-desc">三级响应控制系统</view>
+            <view class="nav-status">
+              <text class="text-xs text-muted">控制状态: </text>
+              <text class="text-xs {{activeControlsCount > 0 ? 'text-warning' : 'text-success'}}">
+                {{activeControlsCount > 0 ? activeControlsCount + '个激活' : '全部关闭'}}
+              </text>
+            </view>
+          </view>
+          <view class="nav-arrow">›</view>
+        </view>
+
+        <!-- 数据监控导航 -->
+        <view class="nav-card" bindtap="navigateToMonitor">
+          <view class="nav-icon">
+            <text class="nav-icon-text">📊</text>
+          </view>
+          <view class="nav-content">
+            <view class="nav-title">数据监控</view>
+            <view class="nav-desc">实时传感器数据图表</view>
+            <view class="nav-status">
+              <text class="text-xs text-muted">监控状态: </text>
+              <text class="text-xs {{chartConfig.isRunning ? 'text-success' : 'text-muted'}}">
+                {{chartConfig.isRunning ? '运行中' : '已停止'}}
+              </text>
+            </view>
+          </view>
+          <view class="nav-arrow">›</view>
+        </view>
+
+        <!-- MQTT测试导航 -->
+        <view class="nav-card" bindtap="navigateToMqttTest">
+          <view class="nav-icon">
+            <text class="nav-icon-text">🔌</text>
+          </view>
+          <view class="nav-content">
+            <view class="nav-title">MQTT测试</view>
+            <view class="nav-desc">连接测试与消息调试</view>
+            <view class="nav-status">
+              <text class="text-xs text-muted">连接状态: </text>
+              <text class="text-xs {{mqttConnected ? 'text-success' : 'text-danger'}}">
+                {{mqttConnected ? '已连接' : '未连接'}}
+              </text>
+            </view>
+          </view>
+          <view class="nav-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快速操作 -->
+    <view class="card animate-fadeIn">
+      <view class="card-header">
+        <text class="card-title">快速操作</text>
+      </view>
+      
+      <view class="card-content">
+        <view class="quick-actions">
+          <button class="btn btn-success" bindtap="refreshSystemStatus">
+            <text wx:if="{{!isRefreshing}}">刷新状态</text>
+            <view wx:else class="flex-center">
+              <view class="loading"></view>
+              <text class="ml-8">刷新中...</text>
+            </view>
+          </button>
+          
+          <button class="btn btn-warning ml-16" bindtap="resetAllControls">
+            重置控制
+          </button>
+          
+          <button class="btn btn-primary ml-16" bindtap="exportSystemReport">
+            导出报告
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- MQTT消息日志 -->
+    <view class="card animate-fadeIn">
+      <view class="card-header">
+        <text class="card-title">MQTT消息日志</text>
+        <button class="btn-clear" bindtap="clearMqttMessages" wx:if="{{mqttMessages.length > 0}}">
+          清空
+        </button>
+      </view>
+      
+      <view class="card-content">
+        <view wx:if="{{mqttMessages.length === 0}}" class="empty-message">
+          <text class="text-muted">暂无消息</text>
+        </view>
+        
+        <scroll-view 
+          wx:else
+          class="mqtt-log-scroll" 
+          scroll-y="true"
+          enhanced="true"
+          show-scrollbar="false">
+          <view class="mqtt-messages">
+            <view 
+              wx:for="{{mqttMessages}}" 
+              wx:key="id" 
+              id="{{item.id}}"
+              class="mqtt-message">
+              <view class="msg-time-row">
+                <text class="msg-time-text">{{utils.formatMessageTime(item.timestamp)}}</text>
+                <view class="msg-badge">新消息</view>
+              </view>
+              <view class="msg-topic">
+                <text class="msg-label">主题:</text>
+                <text class="msg-value">{{item.topic}}</text>
+              </view>
+              <view class="msg-content">
+                <text class="msg-label">内容:</text>
+                <view class="msg-data">
+                  <block wx:if="{{item.data.temp !== undefined}}">
+                    <text class="msg-value">温度: {{item.data.temp}}°C</text>
+                    <text class="msg-value" wx:if="{{item.data.hum !== undefined}}">湿度: {{item.data.hum}}%</text>
+                  </block>
+                  <block wx:else>
+                    <text class="msg-value">{{item.data.raw || JSON.stringify(item.data)}}</text>
+                  </block>
+                </view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 系统信息 -->
+    <view class="card animate-fadeIn">
+      <view class="card-header">
+        <text class="card-title">系统信息</text>
+      </view>
+      
+      <view class="card-content">
+        <view class="system-info">
+          <view class="info-row">
+            <text class="info-label">系统版本:</text>
+            <text class="info-value">v1.0.0</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">最后更新:</text>
+            <text class="info-value">{{lastUpdateTime}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">运行时间:</text>
+            <text class="info-value">{{uptime}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">设备ID:</text>
+            <text class="info-value text-xs">{{deviceId}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

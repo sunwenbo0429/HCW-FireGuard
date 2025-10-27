@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧪 MQTT 控制命令测试工具</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #667eea;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ccc;
+      animation: pulse 2s infinite;
+    }
+
+    .status-indicator.connected {
+      background: #22c55e;
+    }
+
+    .status-indicator.disconnected {
+      background: #ef4444;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .connection-info {
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #334155;
+      font-family: 'Courier New', monospace;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-success {
+      background: #22c55e;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-success:hover,
+    .btn-danger:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .control-section {
+      margin-bottom: 25px;
+    }
+
+    .level-title {
+      font-size: 1.2em;
+      color: #667eea;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .level-badge {
+      background: #667eea;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .control-item .btn {
+      flex: 1;
+      margin: 0;
+    }
+
+    .control-label {
+      flex: 1;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .message-log {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 15px;
+      border-radius: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .log-entry {
+      padding: 5px 0;
+      border-bottom: 1px solid #334155;
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+
+    .log-time {
+      color: #94a3b8;
+    }
+
+    .log-topic {
+      color: #60a5fa;
+    }
+
+    .log-message {
+      color: #34d399;
+      word-break: break-all;
+    }
+
+    .log-sent {
+      color: #fbbf24;
+    }
+
+    .log-received {
+      color: #a78bfa;
+    }
+
+    .clear-btn {
+      background: #475569;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .clear-btn:hover {
+      background: #334155;
+    }
+
+    .command-preview {
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      border-left: 4px solid #667eea;
+    }
+
+    .preview-title {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .preview-code {
+      background: #1e293b;
+      color: #34d399;
+      padding: 10px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🧪 MQTT 控制命令测试工具</h1>
+      <p>测试消防报警系统的 MQTT 控制命令</p>
+    </div>
+
+    <div class="main-content">
+      <!-- 左侧：连接和控制 -->
+      <div>
+        <!-- 连接状态卡片 -->
+        <div class="card">
+          <h2 class="card-title">
+            <div class="status-indicator" id="statusIndicator"></div>
+            连接状态
+          </h2>
+          
+          <div class="connection-info">
+            <div class="info-row">
+              <span class="info-label">服务器：</span>
+              <span class="info-value">120.55.7.128</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">端口：</span>
+              <span class="info-value">8083</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">主题：</span>
+              <span class="info-value">home/control/command</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">状态：</span>
+              <span class="info-value" id="connectionStatus">未连接</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="connectBtn" onclick="connect()">连接 MQTT</button>
+          <button class="btn btn-danger" id="disconnectBtn" onclick="disconnect()" disabled>断开连接</button>
+        </div>
+
+        <!-- 控制命令卡片 -->
+        <div class="card" style="margin-top: 20px;">
+          <h2 class="card-title">🎮 控制命令</h2>
+
+          <!-- 一级响应 -->
+          <div class="control-section">
+            <div class="level-title">
+              <div class="level-badge">1</div>
+              一级响应
+            </div>
+            <div class="control-item">
+              <span class="control-label">打开警报灯</span>
+              <button class="btn btn-success" onclick="sendCommand('open_alarm_light', true)" disabled id="btn-alarm-on">开启</button>
+              <button class="btn btn-danger" onclick="sendCommand('open_alarm_light', false)" disabled id="btn-alarm-off">关闭</button>
+            </div>
+            <div class="control-item">
+              <span class="control-label">上传警报</span>
+              <button class="btn btn-success" onclick="sendCommand('upload_alarm', true)" disabled id="btn-upload-on">开启</button>
+              <button class="btn btn-danger" onclick="sendCommand('upload_alarm', false)" disabled id="btn-upload-off">关闭</button>
+            </div>
+          </div>
+
+          <!-- 二级响应 -->
+          <div class="control-section">
+            <div class="level-title">
+              <div class="level-badge" style="background: #f59e0b;">2</div>
+              二级响应
+            </div>
+            <div class="control-item">
+              <span class="control-label">关闭通风</span>
+              <button class="btn btn-success" onclick="sendCommand('close_ventilation', true)" disabled>开启</button>
+              <button class="btn btn-danger" onclick="sendCommand('close_ventilation', false)" disabled>关闭</button>
+            </div>
+            <div class="control-item">
+              <span class="control-label">开启灭火器</span>
+              <button class="btn btn-success" onclick="sendCommand('open_fire_extinguisher', true)" disabled>开启</button>
+              <button class="btn btn-danger" onclick="sendCommand('open_fire_extinguisher', false)" disabled>关闭</button>
+            </div>
+          </div>
+
+          <!-- 三级响应 -->
+          <div class="control-section">
+            <div class="level-title">
+              <div class="level-badge" style="background: #ef4444;">3</div>
+              三级响应
+            </div>
+            <div class="control-item">
+              <span class="control-label">打开警报器</span>
+              <button class="btn btn-success" onclick="sendCommand('open_tertiary_alarm', true)" disabled>开启</button>
+              <button class="btn btn-danger" onclick="sendCommand('open_tertiary_alarm', false)" disabled>关闭</button>
+            </div>
+            <div class="control-item">
+              <span class="control-label">打开警报灯</span>
+              <button class="btn btn-success" onclick="sendCommand('open_tertiary_light', true)" disabled>开启</button>
+              <button class="btn btn-danger" onclick="sendCommand('open_tertiary_light', false)" disabled>关闭</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：日志和预览 -->
+      <div>
+        <!-- 消息日志卡片 -->
+        <div class="card">
+          <h2 class="card-title">📋 消息日志</h2>
+          <div class="message-log" id="messageLog">
+            <div class="log-entry">
+              <span class="log-time">[等待连接]</span>
+              <span style="color: #94a3b8;"> 请点击"连接 MQTT"按钮开始</span>
+            </div>
+          </div>
+          <button class="clear-btn" onclick="clearLog()">清空日志</button>
+        </div>
+
+        <!-- 命令预览卡片 -->
+        <div class="card" style="margin-top: 20px;">
+          <h2 class="card-title">👁️ 命令预览</h2>
+          
+          <div class="command-preview">
+            <div class="preview-title">📤 发送示例：打开警报灯</div>
+            <div class="preview-code">{"open_alarm_light": true}</div>
+          </div>
+
+          <div class="command-preview">
+            <div class="preview-title">📤 发送示例：关闭警报灯</div>
+            <div class="preview-code">{"open_alarm_light": false}</div>
+          </div>
+
+          <div class="command-preview">
+            <div class="preview-title">📥 订阅主题</div>
+            <div class="preview-code">home/control/command</div>
+          </div>
+
+          <div class="command-preview">
+            <div class="preview-title">🔧 QoS 级别</div>
+            <div class="preview-code">0 (最多一次)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js"></script>
+  <script>
+    let client = null;
+    let isConnected = false;
+
+    // 更新连接状态 UI
+    function updateConnectionUI(connected) {
+      isConnected = connected;
+      const statusIndicator = document.getElementById('statusIndicator');
+      const statusText = document.getElementById('connectionStatus');
+      const connectBtn = document.getElementById('connectBtn');
+      const disconnectBtn = document.getElementById('disconnectBtn');
+      const controlButtons = document.querySelectorAll('.control-item .btn');
+
+      if (connected) {
+        statusIndicator.className = 'status-indicator connected';
+        statusText.textContent = '已连接';
+        statusText.style.color = '#22c55e';
+        connectBtn.disabled = true;
+        disconnectBtn.disabled = false;
+        controlButtons.forEach(btn => btn.disabled = false);
+      } else {
+        statusIndicator.className = 'status-indicator disconnected';
+        statusText.textContent = '未连接';
+        statusText.style.color = '#ef4444';
+        connectBtn.disabled = false;
+        disconnectBtn.disabled = true;
+        controlButtons.forEach(btn => btn.disabled = true);
+      }
+    }
+
+    // 添加日志
+    function addLog(message, type = 'info') {
+      const logDiv = document.getElementById('messageLog');
+      const time = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      
+      let colorClass = 'log-message';
+      if (type === 'sent') colorClass = 'log-sent';
+      if (type === 'received') colorClass = 'log-received';
+      if (type === 'error') colorClass = 'log-message';
+
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = `<span class="log-time">[${time}]</span> <span class="${colorClass}">${message}</span>`;
+      
+      logDiv.appendChild(entry);
+      logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    // 清空日志
+    function clearLog() {
+      const logDiv = document.getElementById('messageLog');
+      logDiv.innerHTML = '<div class="log-entry"><span class="log-time">[已清空]</span> <span style="color: #94a3b8;">日志已清空</span></div>';
+    }
+
+    // 连接 MQTT
+    function connect() {
+      addLog('🔌 正在连接到 MQTT 服务器...', 'info');
+      
+      const options = {
+        protocol: 'ws',
+        host: '120.55.7.128',
+        port: 8083,
+        path: '/mqtt',
+        clientId: 'mqtt_test_tool_' + Math.random().toString(16).substr(2, 8),
+        clean: true,
+        reconnectPeriod: 0
+      };
+
+      try {
+        const url = `${options.protocol}://${options.host}:${options.port}${options.path}`;
+        addLog(`📡 连接地址: ${url}`, 'info');
+        addLog(`🆔 客户端ID: ${options.clientId}`, 'info');
+
+        client = mqtt.connect(url, options);
+
+        client.on('connect', () => {
+          addLog('✅ MQTT 连接成功！', 'info');
+          updateConnectionUI(true);
+          
+          // 订阅主题
+          const topic = 'home/control/command';
+          client.subscribe(topic, { qos: 0 }, (err) => {
+            if (!err) {
+              addLog(`📬 已订阅主题: ${topic}`, 'info');
+            } else {
+              addLog(`❌ 订阅失败: ${err.message}`, 'error');
+            }
+          });
+        });
+
+        client.on('error', (err) => {
+          addLog(`❌ 连接错误: ${err.message}`, 'error');
+          updateConnectionUI(false);
+        });
+
+        client.on('close', () => {
+          addLog('⚠️ 连接已关闭', 'info');
+          updateConnectionUI(false);
+        });
+
+        client.on('message', (topic, message) => {
+          const msg = message.toString();
+          addLog(`📥 收到消息 [${topic}]: ${msg}`, 'received');
+        });
+
+      } catch (err) {
+        addLog(`❌ 连接异常: ${err.message}`, 'error');
+      }
+    }
+
+    // 断开连接
+    function disconnect() {
+      if (client) {
+        client.end();
+        client = null;
+        addLog('🔌 已断开连接', 'info');
+        updateConnectionUI(false);
+      }
+    }
+
+    // 发送控制命令
+    function sendCommand(commandKey, value) {
+      if (!isConnected || !client) {
+        alert('请先连接 MQTT 服务器！');
+        return;
+      }
+
+      const command = {};
+      command[commandKey] = value;
+      const message = JSON.stringify(command);
+      const topic = 'home/control/command';
+
+      client.publish(topic, message, { qos: 0 }, (err) => {
+        if (!err) {
+          addLog(`📤 已发送命令 [${topic}]: ${message}`, 'sent');
+        } else {
+          addLog(`❌ 发送失败: ${err.message}`, 'error');
+        }
+      });
+    }
+
+    // 页面加载完成
+    window.addEventListener('load', () => {
+      addLog('🚀 测试工具已就绪', 'info');
+      addLog('💡 提示：请先点击"连接 MQTT"按钮', 'info');
+    });
+  </script>
+</body>
+</html>
+

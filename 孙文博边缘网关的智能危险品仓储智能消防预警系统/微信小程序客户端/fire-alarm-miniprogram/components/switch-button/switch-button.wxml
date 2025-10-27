@@ -1,0 +1,10 @@
+<!--components/switch-button/switch-button.wxml - 自定义开关组件-->
+
+<view class="switch-container" bindtap="onToggle">
+  <view class="switch-track {{checked ? 'checked' : ''}} {{disabled ? 'disabled' : ''}}"
+        style="{{trackStyle}}">
+    <view class="switch-thumb {{checked ? 'checked' : ''}}" style="{{thumbStyle}}">
+      <view class="switch-thumb-inner"></view>
+    </view>
+  </view>
+</view>

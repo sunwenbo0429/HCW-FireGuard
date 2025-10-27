@@ -1,0 +1,16 @@
+debug/jdtmypushbutton.o
+debug/main.o
+debug/mqttclient.o
+debug/plotwindow.o
+debug/qcustomplot.o
+debug/widget.o
+debug/widget2.o
+debug/widget3.o
+debug/qrc_qrt.o
+debug/moc_jdtmypushbutton.o
+debug/moc_mqttclient.o
+debug/moc_plotwindow.o
+debug/moc_qcustomplot.o
+debug/moc_widget.o
+debug/moc_widget2.o
+debug/moc_widget3.o

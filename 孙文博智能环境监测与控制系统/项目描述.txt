@@ -1,0 +1,13 @@
+项目：智能环境监测与控制系统
+项目准备：
+	温湿度传感器的GPIO：SCL  PB6 
+					 SDA PB7 
+	LED灯的GPIO 》》 LED1：PC4 LED2：PC3 LED3：PC13
+	风扇：PC6
+	蜂鸣器：PA15
+AT+MQTTUSERCFG=0,1,"clientld","ttt","ttt",0,0,""
+	AT+MQTTCONN=0,"broker.emqx.io",1883,0
+AT+MQTTPUB=0,"WinToLinux","{\"TEMP\1\":18}",1,0
+
+
+基于STM32575RIT6单机机，通过ESP8266WIFI模块将温湿度传感器采集到的温湿度（精度（12位的湿度，14位的温度））通过MQTT协议发布到MQTT公有云服务器上，并在QT上订阅接收且显示在qt界面上，qt界面通过按钮控制单片机上的外设（风扇，led，蜂鸣器，马达）。

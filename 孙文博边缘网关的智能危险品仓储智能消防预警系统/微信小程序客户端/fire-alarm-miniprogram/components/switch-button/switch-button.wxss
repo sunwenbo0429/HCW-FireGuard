@@ -1,0 +1,222 @@
+/* components/switch-button/switch-button.wxss - 自定义开关样式 */
+
+.switch-container {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.switch-track {
+  position: relative;
+  width: 100rpx;
+  height: 48rpx;
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  border-radius: 24rpx;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 3rpx solid #374151;
+  box-shadow: 
+    inset 0 2rpx 4rpx rgba(0, 0, 0, 0.3),
+    0 4rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.switch-track.checked {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: #10b981;
+  box-shadow: 
+    inset 0 2rpx 4rpx rgba(0, 0, 0, 0.1),
+    0 0 20rpx rgba(16, 185, 129, 0.6),
+    0 4rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.switch-track.disabled {
+  background: linear-gradient(135deg, #4a5568, #374151);
+  cursor: not-allowed;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  opacity: 0.6;
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 3rpx;
+  left: 3rpx;
+  width: 42rpx;
+  height: 42rpx;
+  background: linear-gradient(135deg, #ffffff, #f3f4f6);
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4rpx 12rpx rgba(0, 0, 0, 0.25),
+    0 2rpx 4rpx rgba(0, 0, 0, 0.1),
+    inset 0 1rpx 2rpx rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.switch-thumb.checked {
+  transform: translateX(52rpx);
+  box-shadow: 
+    0 4rpx 16rpx rgba(16, 185, 129, 0.4),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.2),
+    inset 0 1rpx 2rpx rgba(255, 255, 255, 0.8);
+  background: linear-gradient(135deg, #ffffff, #ecfdf5);
+}
+
+.switch-thumb-inner {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #64748b, #475569);
+  transition: all 0.3s ease;
+  box-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
+}
+
+.switch-track.checked .switch-thumb-inner {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 
+    0 0 8rpx rgba(16, 185, 129, 0.8),
+    0 1rpx 2rpx rgba(0, 0, 0, 0.2);
+}
+
+.switch-track.disabled .switch-thumb-inner {
+  background: #a0aec0;
+}
+
+/* 激活状态动画 */
+.switch-track:active .switch-thumb {
+  width: 46rpx;
+  box-shadow: 
+    0 6rpx 16rpx rgba(0, 0, 0, 0.3),
+    0 2rpx 4rpx rgba(0, 0, 0, 0.1),
+    inset 0 1rpx 2rpx rgba(255, 255, 255, 0.8);
+}
+
+.switch-track:active .switch-thumb.checked {
+  transform: translateX(51rpx);
+}
+
+/* 聚焦状态 */
+.switch-track:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 
+    0 0 0 6rpx rgba(49, 130, 206, 0.3),
+    inset 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 悬停效果 */
+.switch-track:hover {
+  transform: translateY(-1rpx);
+}
+
+.switch-track.checked:hover {
+  box-shadow: 
+    inset 0 2rpx 4rpx rgba(0, 0, 0, 0.1),
+    0 0 24rpx rgba(16, 185, 129, 0.8),
+    0 4rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+/* 开关状态指示文字 */
+.switch-track::before {
+  content: 'OFF';
+  position: absolute;
+  right: 8rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18rpx;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.8);
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.switch-track.checked::before {
+  content: 'ON';
+  left: 8rpx;
+  right: auto;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 发光效果增强 */
+.switch-track.checked::after {
+  content: '';
+  position: absolute;
+  top: -4rpx;
+  left: -4rpx;
+  right: -4rpx;
+  bottom: -4rpx;
+  background: linear-gradient(135deg, transparent, rgba(16, 185, 129, 0.3), transparent);
+  border-radius: 28rpx;
+  animation: glow-pulse 2s infinite;
+  z-index: -1;
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* 科技感纹理 */
+.switch-thumb::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6rpx;
+  height: 6rpx;
+  background: radial-gradient(circle, #3182ce, transparent);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.switch-track.checked .switch-thumb::before {
+  background: radial-gradient(circle, #10b981, transparent);
+  opacity: 0.8;
+  animation: tech-blink 1.5s infinite;
+}
+
+@keyframes tech-blink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* 尺寸变体 */
+.switch-track.small {
+  width: 80rpx;
+  height: 40rpx;
+}
+
+.switch-track.small .switch-thumb {
+  width: 32rpx;
+  height: 32rpx;
+  top: 2rpx;
+  left: 2rpx;
+}
+
+.switch-track.small .switch-thumb.checked {
+  transform: translateX(38rpx);
+}
+
+.switch-track.large {
+  width: 120rpx;
+  height: 56rpx;
+}
+
+.switch-track.large .switch-thumb {
+  width: 48rpx;
+  height: 48rpx;
+  top: 2rpx;
+  left: 2rpx;
+}
+
+.switch-track.large .switch-thumb.checked {
+  transform: translateX(66rpx);
+}

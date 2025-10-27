@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qrc/lo.png</file>
+        <file>qrc/LoginWidget (1) - 副本.qss</file>
+        <file>qrc/mymessage (2).qss</file>
+        <file>qrc/interface (1).qss</file>
+    </qresource>
+</RCC>

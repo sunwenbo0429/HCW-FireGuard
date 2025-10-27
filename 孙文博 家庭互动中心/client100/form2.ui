@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form2</class>
+ <widget class="QWidget" name="Form2">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>836</width>
+    <height>510</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background-color: rgb(255, 255, 255);</string>
+  </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>0</y>
+     <width>751</width>
+     <height>511</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(255, 255, 255);</string>
+   </property>
+   <property name="text">
+    <string>FIH 登录协议
+一、协议目标
+FIH 登录协议旨在构建一个安全、高效且易于拓展的用户登录机制，为 FIH 系统的各类客户端与服务器之间的交互提供标准规范。该协议着重解决用户身份验证问题，确保只有合法用户能够访问系统资源，同时保障登录过程中数据的保密性、完整性和可用性，提升用户体验和系统安全性。
+二、参与方定义
+客户端：涵盖多种用户终端设备，如个人电脑上的 Web 浏览器、移动设备中的 Android 或 iOS 应用程序等。客户端负责收集用户输入的登录信息，按照协议规定的格式将其发送至服务器，并处理服务器返回的登录响应，依据响应结果引导用户后续操作。
+服务器：作为 FIH 系统的核心组件，服务器承担着验证用户身份、管理用户会话以及维护用户相关数据的重任。服务器接收客户端发来的登录请求，对其中的信息进行严格验证，并根据验证结果生成相应的响应返回给客户端。同时，服务器还需负责会话的创建、管理与销毁，保障系统的稳定运行和资源的合理分配。
+三、安全基础
+传输安全：登录过程中，客户端与服务器之间的数据传输全程采用 TLS 1.3 及以上版本的加密协议。该协议通过对传输数据进行加密，防止数据在网络传输过程中被窃取、篡改或监听，确保数据的保密性和完整性。例如，用户输入的用户名和密码等敏感信息在传输时会被加密成密文，只有目标服务器凭借对应的密钥才能解密读取。
+身份验证安全：采用多因素身份验证机制，强化用户身份验证的安全性。除了传统的用户名和密码验证方式外，还引入诸如短信验证码、硬件令牌、生物识别（指纹识别、面部识别等）等额外的验证因素。多因素验证极大地增加了非法用户破解用户身份的难度，即使密码不慎泄露，由于缺乏其他验证因素，非法用户也难以登录系统。
+密码安全：用户密码在客户端进行加密处理后再行传输，加密算法选用行业公认的高强度加密算法，如 AES - 256。在服务器端，密码采用不可逆的加密存储方式，如 bcrypt 或 argon2。这种存储方式使得即使服务器数据库遭受攻击，攻击者也难以从加密后的密码数据中还原出用户的原始密码，有效保护用户密码安全</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

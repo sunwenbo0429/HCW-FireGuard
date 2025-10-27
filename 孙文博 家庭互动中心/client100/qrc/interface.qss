@@ -1,0 +1,119 @@
+/* ==============================================
+   全局按钮透明化设置（保留交互反馈）
+   ============================================== */
+
+/* 图片按钮（pushButton_3）保持透明并强化反馈 */
+QPushButton#pushButton_3 {
+    border: none;
+    image: url(":/connect.png");
+    background-color: transparent; /* 保持透明 */
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+QPushButton#pushButton_3:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* 透明灰底色反馈 */
+}
+
+QPushButton#pushButton_3:pressed {
+    background-color: rgba(0, 0, 0, 0.2); /* 稍深透明反馈 */
+    image: url(":/connect_pressed.png");
+    transform: translateY(1px);
+}
+
+QPushButton#pushButton_3:disabled {
+    image: url(":/connect_disabled.png");
+    opacity: 0.6; /* 保持透明但降低不透明度 */
+}
+
+/* 蓝色按钮（pushButton_2、pushButton）改为透明风格 */
+QPushButton#pushButton_2,
+QPushButton#pushButton {
+    border: 1px solid rgba(66, 133, 244, 0.3); /* 透明蓝边框 */
+    background-color: transparent; /* 透明背景 */
+    color: #4285f4; /* 蓝色文字保持识别性 */
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+QPushButton#pushButton_2:hover,
+QPushButton#pushButton:hover {
+    background-color: rgba(66, 133, 244, 0.1); /* 透明蓝底色反馈 */
+    border-color: rgba(66, 133, 244, 0.5);
+}
+
+QPushButton#pushButton_2:pressed,
+QPushButton#pushButton:pressed {
+    background-color: rgba(66, 133, 244, 0.2); /* 稍深透明反馈 */
+    border-color: rgba(66, 133, 244, 0.7);
+}
+
+QPushButton#pushButton_2:disabled,
+QPushButton#pushButton:disabled {
+    color: rgba(66, 133, 244, 0.5); /* 灰色文字 */
+    border-color: rgba(66, 133, 244, 0.2);
+}
+
+/* 通用按钮（全局透明化） */
+QPushButton {
+    background-color: transparent; /* 透明背景 */
+    border: 1px solid rgba(208, 208, 208, 0.5); /* 透明灰边框 */
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+QPushButton:hover {
+    background-color: rgba(0, 0, 0, 0.05); /* 透明灰底色反馈 */
+    border-color: rgba(179, 179, 179, 0.7);
+}
+
+QPushButton:pressed {
+    background-color: rgba(0, 0, 0, 0.1); /* 稍深透明反馈 */
+    transform: translateY(1px);
+}
+
+QPushButton:disabled {
+    color: #999;
+    border-color: rgba(224, 224, 224, 0.5);
+}
+
+/* 对话框/消息框按钮透明化 */
+QMessageBox QPushButton, QDialog QPushButton {
+    background-color: transparent; /* 透明背景 */
+    color: #333;
+    border: 1px solid rgba(192, 192, 192, 0.5); /* 透明边框 */
+    border-radius: 5px;
+    padding: 8px 20px;
+    font-size: 18px;
+    min-width: 90px;
+    box-shadow: none; /* 移除阴影 */
+}
+
+QMessageBox QPushButton:hover, QDialog QPushButton:hover {
+    background-color: rgba(0, 0, 0, 0.05); /* 透明反馈 */
+    border-color: rgba(176, 176, 176, 0.7);
+}
+
+QMessageBox QPushButton:pressed, QDialog QPushButton:pressed {
+    background-color: rgba(0, 0, 0, 0.1); /* 稍深透明反馈 */
+    box-shadow: none;
+}
+
+/* 主要按钮保持透明识别性 */
+QMessageBox QPushButton:default, QDialog QPushButton:default {
+    background-color: transparent;
+    color: #4285f4; /* 蓝色文字 */
+    border-color: rgba(77, 166, 255, 0.5);
+}
+
+/* 警告/错误框按钮适配 */
+QMessageBox[icon="1"] QPushButton,
+QMessageBox[icon="3"] QPushButton {
+    border-color: rgba(192, 192, 192, 0.3);
+}

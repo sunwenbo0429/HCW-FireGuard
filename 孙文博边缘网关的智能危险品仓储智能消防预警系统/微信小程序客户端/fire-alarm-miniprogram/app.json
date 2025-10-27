@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/control/control",
+    "pages/monitor/monitor",
+    "pages/mqtt-test/mqtt-test"
+  ],
+  "tabBar": {
+    "color": "#a0aec0",
+    "selectedColor": "#63EDBC",
+    "backgroundColor": "#172343",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/control/control", 
+        "text": "图形显示"
+      },
+      {
+        "pagePath": "pages/monitor/monitor",
+        "text": "数据监控"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#182442",
+    "navigationBarTitleText": "智能消防预警系统",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#172343",
+    "enablePullDownRefresh": false,
+    "onReachBottomDistance": 50
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

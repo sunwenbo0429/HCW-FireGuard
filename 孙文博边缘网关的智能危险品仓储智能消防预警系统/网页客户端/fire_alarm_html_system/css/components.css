@@ -1,0 +1,1395 @@
+/* 组件样式文件 - 基于Qt控件转换 */
+
+/* 通用按钮样式 */
+button {
+    background-color: #3182ce;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+button:hover {
+    background-color: #2b6cb0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    background-color: #2c5282;
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+    background-color: #4a5568;
+    color: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* 控制按钮样式 */
+.control-btn {
+    background-color: #3182ce;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    min-width: 120px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    background-color: #2b6cb0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:active {
+    background-color: #1e40af;
+}
+
+.control-btn.active {
+    background-color: #dc2626;
+    box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+}
+
+/* 控制按钮容器 */
+.control-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 8px;
+    background-color: #2d3748;
+    border-radius: 6px;
+}
+
+/* 开关样式 - 模拟Qt的切换按钮 */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-label {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e53e3e;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+}
+
+.switch-label:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .switch-label {
+    background-color: #38a169;
+    box-shadow: 0 0 10px rgba(56, 161, 105, 0.5);
+}
+
+input:checked + .switch-label:before {
+    transform: translateX(26px);
+}
+
+/* 图表控制按钮样式 */
+.chart-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    min-width: 80px;
+    transition: all 0.3s ease;
+}
+
+.start-btn {
+    background-color: #38a169;
+}
+
+.start-btn:hover {
+    background-color: #2f855a;
+}
+
+.stop-btn {
+    background-color: #e53e3e;
+}
+
+.stop-btn:hover {
+    background-color: #c53030;
+}
+
+.reset-btn {
+    background-color: #ed8936;
+}
+
+.reset-btn:hover {
+    background-color: #dd6b20;
+}
+
+/* 间隔控制样式 */
+.interval-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #2d3748;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #4a5568;
+}
+
+.interval-control label {
+    color: #e2e8f0;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.interval-control input {
+    background-color: #1a202c;
+    color: #e2e8f0;
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    padding: 4px 8px;
+    width: 80px;
+    font-size: 14px;
+}
+
+.interval-control input:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+}
+
+.interval-control span {
+    color: #a0aec0;
+    font-size: 12px;
+}
+
+/* 状态显示 */
+.status-display {
+    background-color: #2d3748;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #4a5568;
+}
+
+#status-text {
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 颜色选择器样式 */
+.color-btn {
+    background-color: #4a5568;
+    color: #e2e8f0;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    min-width: auto;
+}
+
+.color-btn:hover {
+    background-color: #718096;
+}
+
+input[type="color"] {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: none;
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border-radius: 4px;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: 2px solid #4a5568;
+    border-radius: 4px;
+}
+
+/* 下拉选择器样式 */
+select {
+    background-color: #1a202c;
+    color: #e2e8f0;
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100px;
+}
+
+select:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+}
+
+select option {
+    background-color: #1a202c;
+    color: #e2e8f0;
+    padding: 4px;
+}
+
+/* 数字输入框样式 */
+input[type="number"] {
+    background-color: #1a202c;
+    color: #e2e8f0;
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    padding: 4px 8px;
+    width: 60px;
+    font-size: 14px;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+}
+
+/* 警报状态样式 */
+.alarm-active .status-indicator {
+    background-color: #e53e3e;
+    box-shadow: 0 0 10px #e53e3e;
+}
+
+.alarm-active .monitor-display {
+    border: 2px solid #e53e3e;
+    background-color: rgba(229, 62, 62, 0.1);
+}
+
+.warning-active .status-indicator {
+    background-color: #ed8936;
+    box-shadow: 0 0 10px #ed8936;
+}
+
+.warning-active .monitor-display {
+    border: 2px solid #ed8936;
+    background-color: rgba(237, 137, 54, 0.1);
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #4a5568;
+    border-radius: 50%;
+    border-top-color: #3182ce;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 通知样式 */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #1a202c;
+    color: #e2e8f0;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 4px solid #3182ce;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    border-left-color: #38a169;
+}
+
+.notification.error {
+    border-left-color: #e53e3e;
+}
+
+.notification.warning {
+    border-left-color: #ed8936;
+}
+
+/* 工具提示 */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #1a202c;
+    color: #e2e8f0;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 12px;
+    border: 1px solid #4a5568;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #1a202c transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .control-buttons {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .toggle-switch {
+        align-self: center;
+    }
+    
+    .chart-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .interval-control {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .control-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .control-btn {
+        min-width: auto;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .chart-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+        min-width: 70px;
+    }
+}
+
+/* ==================== MQTT控制面板样式 ==================== */
+.mqtt-control-panel {
+    background: linear-gradient(135deg, #1a2332 0%, #2d3748 100%);
+    border: 2px solid #4a5568;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.mqtt-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #4a5568;
+}
+
+.mqtt-panel-header h3 {
+    color: #63EDBC;
+    font-size: 1.3em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-indicator {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-indicator::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-indicator.connected {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid #4CAF50;
+}
+
+.status-indicator.connected::before {
+    background: #4CAF50;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.disconnected {
+    background: rgba(244, 67, 54, 0.2);
+    color: #F44336;
+    border: 1px solid #F44336;
+}
+
+.status-indicator.disconnected::before {
+    background: #F44336;
+}
+
+.mqtt-panel-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.mqtt-config {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.config-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 auto;
+}
+
+.config-row label {
+    color: #e2e8f0;
+    font-weight: 500;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.config-row input {
+    width: 140px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #4a5568;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-family: "Microsoft YaHei", "SimHei", "Arial", sans-serif;
+    line-height: normal;
+}
+
+.config-row input:focus {
+    outline: none;
+    border-color: #63EDBC;
+    box-shadow: 0 0 10px rgba(99, 237, 188, 0.3);
+}
+
+.config-row input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.config-row input[type="number"]::-webkit-inner-spin-button,
+.config-row input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.mqtt-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mqtt-btn.connect-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+}
+
+.mqtt-btn.connect-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(76, 175, 80, 0.6);
+}
+
+.mqtt-btn.disconnect-btn {
+    background: linear-gradient(135deg, #F44336 0%, #e53935 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(244, 67, 54, 0.4);
+}
+
+.mqtt-btn.disconnect-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(244, 67, 54, 0.6);
+}
+
+.mqtt-btn.test-btn {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.4);
+}
+
+.mqtt-btn.test-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(33, 150, 243, 0.6);
+}
+
+.mqtt-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mqtt-messages {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+}
+
+.messages-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+    font-weight: bold;
+}
+
+.clear-btn {
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #4a5568;
+    border-radius: 4px;
+    color: #e2e8f0;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: all 0.3s;
+}
+
+.clear-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #63EDBC;
+}
+
+.message-log {
+    background: #1a202c;
+    border: 1px solid #4a5568;
+    border-radius: 8px;
+    padding: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85em;
+}
+
+.log-message {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    border-left: 3px solid;
+    display: flex;
+    gap: 8px;
+    animation: slideIn 0.3s;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.log-message.info {
+    background: rgba(33, 150, 243, 0.1);
+    border-color: #2196F3;
+    color: #90CAF9;
+}
+
+.log-message.success {
+    background: rgba(76, 175, 80, 0.1);
+    border-color: #4CAF50;
+    color: #81C784;
+}
+
+.log-message.warning {
+    background: rgba(255, 152, 0, 0.1);
+    border-color: #FF9800;
+    color: #FFB74D;
+}
+
+.log-message.error {
+    background: rgba(244, 67, 54, 0.1);
+    border-color: #F44336;
+    color: #E57373;
+}
+
+.log-message.data {
+    background: rgba(99, 237, 188, 0.1);
+    border-color: #63EDBC;
+    color: #63EDBC;
+}
+
+.log-message.alarm {
+    background: rgba(255, 0, 0, 0.2);
+    border-color: #FF0000;
+    color: #FF6B6B;
+    font-weight: bold;
+    animation: flashAlarm 1s infinite;
+}
+
+@keyframes flashAlarm {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.log-message .timestamp {
+    color: #718096;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+/* 趋势指示器 */
+.trend-indicator {
+    font-size: 0.8em;
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+.trend-indicator.up {
+    color: #F44336;
+}
+
+.trend-indicator.down {
+    color: #4CAF50;
+}
+
+.trend-indicator.stable {
+    color: #9E9E9E;
+}
+
+/* 警报通知 */
+.alarm-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    min-width: 300px;
+    max-width: 500px;
+    animation: slideInRight 0.5s, shake 0.5s 0.5s;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.alarm-content {
+    background: linear-gradient(135deg, #FF5252 0%, #D32F2F 100%);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(255, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 2px solid #FF1744;
+}
+
+.alarm-notification.level-1 .alarm-content {
+    background: linear-gradient(135deg, #FFA726 0%, #F57C00 100%);
+    border-color: #FF9800;
+}
+
+.alarm-notification.level-2 .alarm-content {
+    background: linear-gradient(135deg, #FF7043 0%, #E64A19 100%);
+    border-color: #FF5722;
+}
+
+.alarm-notification.level-3 .alarm-content {
+    background: linear-gradient(135deg, #FF1744 0%, #C62828 100%);
+    border-color: #F44336;
+    animation: pulse 1s infinite;
+}
+
+.alarm-icon {
+    font-size: 2.5em;
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.alarm-text {
+    flex: 1;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.alarm-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.alarm-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* 实时信息面板 */
+.realtime-info-panel {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.info-header {
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.info-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9em;
+}
+
+.stat-value {
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* 监控面板增强 */
+.display-time {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85em;
+    text-align: center;
+}
+
+/* 正常状态样式 */
+.normal-active {
+    border-color: #4CAF50;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+}
+
+.normal-active .status-indicator {
+    background: #4CAF50;
+    animation: pulse 2s infinite;
+}
+
+/* MQTT响应式设计 */
+@media (max-width: 1024px) {
+    .mqtt-panel-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .alarm-notification {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .mqtt-control-panel {
+        padding: 15px;
+    }
+    
+    .mqtt-panel-header h3 {
+        font-size: 1.1em;
+    }
+    
+    .config-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .config-row label {
+        min-width: auto;
+    }
+    
+    .message-log {
+        font-size: 0.75em;
+        max-height: 150px;
+    }
+}
+
+/* ==================== Qt风格消息日志颜色方案 ==================== */
+
+/* 成功消息 - 绿色 (对应Qt的#4CAF50) */
+.log-message.msg-success,
+.log-message.success.msg-success {
+    background: rgba(76, 175, 80, 0.15);
+    border-color: #4CAF50;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.log-message.msg-success .msg-content {
+    color: #4CAF50;
+}
+
+/* 错误消息 - 红色 (对应Qt的#F44336) */
+.log-message.msg-error,
+.log-message.error.msg-error {
+    background: rgba(244, 67, 54, 0.15);
+    border-color: #F44336;
+    color: #F44336;
+    font-weight: bold;
+}
+
+.log-message.msg-error .msg-content {
+    color: #F44336;
+}
+
+/* 接收消息 - 蓝色 (对应Qt的#2196F3) */
+.log-message.msg-receive,
+.log-message.info.msg-receive {
+    background: rgba(33, 150, 243, 0.15);
+    border-color: #2196F3;
+    color: #2196F3;
+}
+
+.log-message.msg-receive .msg-content {
+    color: #2196F3;
+}
+
+/* 发送消息 - 橙色 (对应Qt的#FF9800) */
+.log-message.msg-send,
+.log-message.warning.msg-send {
+    background: rgba(255, 152, 0, 0.15);
+    border-color: #FF9800;
+    color: #FF9800;
+}
+
+.log-message.msg-send .msg-content {
+    color: #FF9800;
+}
+
+/* 传感器数据 - 青色 (对应Qt的#00BCD4) */
+.log-message.msg-sensor,
+.log-message.data.msg-sensor {
+    background: rgba(0, 188, 212, 0.15);
+    border-color: #00BCD4;
+    color: #00BCD4;
+}
+
+.log-message.msg-sensor .msg-content {
+    color: #00BCD4;
+}
+
+/* 警报和命令 - 黄色 (对应Qt的#FFEB3B) */
+.log-message.msg-alarm,
+.log-message.alarm.msg-alarm {
+    background: rgba(255, 235, 59, 0.2);
+    border-color: #FFEB3B;
+    color: #FFEB3B;
+    font-weight: bold;
+    animation: flashAlarmQt 1.5s infinite;
+}
+
+.log-message.msg-alarm .msg-content {
+    color: #FFEB3B;
+}
+
+@keyframes flashAlarmQt {
+    0%, 100% { 
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+    }
+    50% { 
+        opacity: 0.7;
+        box-shadow: 0 0 20px rgba(255, 235, 59, 0.8);
+    }
+}
+
+/* 普通消息 - 白色 (对应Qt的#FFFFFF) */
+.log-message.msg-normal {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #9E9E9E;
+    color: #FFFFFF;
+}
+
+.log-message.msg-normal .msg-content {
+    color: #FFFFFF;
+}
+
+/* ========================================
+   警报弹窗样式
+   ======================================== */
+
+/* 弹窗容器 - 固定在屏幕右上角 */
+.alarm-popup-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+}
+
+/* 警报弹窗 */
+.alarm-popup {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    border: 2px solid #dc2626;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4), 0 0 20px rgba(220, 38, 38, 0.3);
+    overflow: hidden;
+    min-width: 350px;
+    max-width: 400px;
+    opacity: 0;
+    transform: translateX(450px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* 显示动画 */
+.alarm-popup.show {
+    opacity: 1;
+    transform: translateX(0);
+    animation: alarmPulse 2s infinite;
+}
+
+/* 隐藏动画 */
+.alarm-popup.hide {
+    opacity: 0;
+    transform: translateX(450px);
+}
+
+/* 弹窗脉冲动画 */
+@keyframes alarmPulse {
+    0%, 100% {
+        box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4), 0 0 20px rgba(220, 38, 38, 0.3);
+    }
+    50% {
+        box-shadow: 0 10px 40px rgba(220, 38, 38, 0.6), 0 0 30px rgba(220, 38, 38, 0.5);
+    }
+}
+
+/* 弹窗头部 */
+.alarm-popup-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    border-bottom: 2px solid #b91c1c;
+    gap: 12px;
+}
+
+/* 警报图标 */
+.alarm-icon {
+    font-size: 28px;
+    animation: iconBounce 1s infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* 警报标题 */
+.alarm-title {
+    flex: 1;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 关闭按钮 */
+.alarm-close-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 28px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alarm-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+/* 弹窗主体 */
+.alarm-popup-body {
+    padding: 20px;
+    background-color: #2d3748;
+}
+
+/* 警报消息 */
+.alarm-message {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f3f4f6;
+    line-height: 1.6;
+}
+
+/* 警报时间 */
+.alarm-time {
+    margin: 0;
+    font-size: 13px;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* 弹窗底部 */
+.alarm-popup-footer {
+    display: flex;
+    gap: 12px;
+    padding: 16px 20px;
+    background-color: #1a202c;
+    border-top: 1px solid #4a5568;
+}
+
+/* 操作按钮 */
+.alarm-action-btn {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 确认按钮 */
+.confirm-btn {
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+    color: #ffffff;
+}
+
+.confirm-btn:hover {
+    background: linear-gradient(135deg, #2f855a 0%, #276749 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(56, 161, 105, 0.4);
+}
+
+/* 忽略按钮 */
+.dismiss-btn {
+    background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+    color: #ffffff;
+}
+
+.dismiss-btn:hover {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(74, 85, 104, 0.4);
+}
+
+/* 警报显示器状态增强 */
+.alarm-display-1,
+.alarm-display-2,
+.alarm-display-3 {
+    transition: all 0.3s ease;
+}
+
+/* 警报激活状态 */
+.alarm-display-1.alarm-active,
+.alarm-display-2.alarm-active,
+.alarm-display-3.alarm-active {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    border-color: #dc2626;
+    animation: displayPulse 2s infinite;
+}
+
+@keyframes displayPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(220, 38, 38, 0.8);
+    }
+}
+
+/* 状态指示器脉冲动画 */
+.status-indicator.pulse {
+    animation: indicatorPulse 1.5s infinite;
+}
+
+@keyframes indicatorPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .alarm-popup-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+    
+    .alarm-popup {
+        min-width: auto;
+        max-width: none;
+    }
+    
+    .alarm-popup-header {
+        padding: 12px 16px;
+    }
+    
+    .alarm-icon {
+        font-size: 24px;
+    }
+    
+    .alarm-title {
+        font-size: 16px;
+    }
+    
+    .alarm-popup-body {
+        padding: 16px;
+    }
+    
+    .alarm-message {
+        font-size: 14px;
+    }
+    
+    .alarm-time {
+        font-size: 12px;
+    }
+    
+    .alarm-popup-footer {
+        padding: 12px 16px;
+    }
+}
+
+/* 时间戳样式增强 */
+.log-message .timestamp {
+    color: #718096;
+    font-size: 0.9em;
+    white-space: nowrap;
+    font-weight: normal;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* 消息内容样式 */
+.log-message .msg-content {
+    flex: 1;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+/* 消息悬停效果 */
+.log-message:hover {
+    transform: translateX(2px);
+    box-shadow: -3px 0 0 0 currentColor;
+    transition: all 0.2s ease;
+}
+
+/* 滚动条样式美化 */
+.message-log::-webkit-scrollbar {
+    width: 8px;
+}
+
+.message-log::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.message-log::-webkit-scrollbar-thumb {
+    background: rgba(99, 237, 188, 0.3);
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.message-log::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 237, 188, 0.5);
+}
+
+/* 消息日志容器增强 */
+.message-log {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 237, 188, 0.3) rgba(0, 0, 0, 0.2);
+}
+
+/* 消息进入动画增强 */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.log-message {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+/* 不同类型消息的图标效果 */
+.log-message.msg-success::before {
+    content: '✓';
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.log-message.msg-error::before {
+    content: '✗';
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .log-message {
+        padding: 4px 8px;
+        margin-bottom: 4px;
+        font-size: 0.85em;
+    }
+    
+    .log-message .timestamp {
+        font-size: 0.8em;
+    }
+    
+    .log-message .msg-content {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .log-message {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .log-message .timestamp {
+        font-size: 0.75em;
+    }
+}

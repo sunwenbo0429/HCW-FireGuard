@@ -1,0 +1,276 @@
+/* 基础样式 */
+QPushButton#pushButton_3 {
+    border: none;
+    image: url(":/connect.png");
+    background-color: transparent; /* 初始透明背景 */
+    width: 30px;  /* 与图片尺寸匹配 */
+    height: 30px;
+    padding: 0;
+    border-radius: 4px; /* 轻微圆角，可选 */
+    transition: background-color 0.2s; /* 平滑过渡效果 */
+}
+
+/* 悬停效果 */
+QPushButton#pushButton_3:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* 浅灰色半透明背景 */
+}
+
+/* 按下效果 */
+QPushButton#pushButton_3:pressed {
+    background-color: rgba(0, 0, 0, 0.2); /* 深一点的灰色半透明背景 */
+    image: url(":/connect_pressed.png"); /* 可选：切换按下状态图片 */
+    transform: translateY(1px); /* 轻微下沉效果，增强按压感 */
+}
+
+/* 禁用状态 */
+QPushButton#pushButton_3:disabled {
+    image: url(":/connect_disabled.png"); /* 可选：禁用状态图片 */
+    opacity: 0.6; /* 降低透明度 */
+    background-color: transparent;
+}
+
+QPushButton#pushButton_2 {
+    /* 正常状态样式 */
+    border: none;
+    background-color: #4285f4; /* 基础蓝 */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s; /* 平滑过渡 */
+}
+
+QPushButton#pushButton_2:hover {
+    background-color: #2b6ed2; /* 深一点的蓝，悬停效果 */
+}
+
+QPushButton#pushButton_2:pressed {
+    background-color: #1d57b9; /* 按下时更深的颜色 */
+}
+QPushButton#pushButton {
+    /* 正常状态样式 */
+    border: none;
+    background-color: #4285f4; /* 基础蓝 */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s; /* 平滑过渡 */
+}
+
+QPushButton#pushButton:hover {
+    background-color: #2b6ed2; /* 深一点的蓝，悬停效果 */
+}
+
+QPushButton#pushButton:pressed {
+    background-color: #1d57b9; /* 按下时更深的颜色 */
+}
+myQLabel#qlabel{
+    background-image:url(:/OFC.png);
+}
+/* QQ风格输入框基础样式 */
+QLineEdit {
+    /* 背景色接近白色，略带灰色调 */
+    background-color: #f5f5f5;
+    /* 文本颜色使用深灰色，提高可读性 */
+    color: #333333;
+    /* 边框为淡灰色，不突兀 */
+    border: 1px solid #dcdcdc;
+    /* 小圆角设计，符合QQ的圆润风格 */
+    border-radius: 6px;
+    /* 适当内边距，让文本有呼吸空间 */
+    padding: 5px 10px;
+    /* 字体设置，接近QQ的默认字体 */
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    font-size: 22px;
+    /* 避免内容被选中时的默认高亮 */
+    selection-background-color: #cce8ff;
+    selection-color: #333333;
+}
+QLineEdit#lineEdit_3{
+    /* 背景色接近白色，略带灰色调 */
+    background-color: #f5f5f5;
+    /* 文本颜色使用深灰色，提高可读性 */
+    color: #333333;
+    /* 边框为淡灰色，不突兀 */
+    border: 1px solid #dcdcdc;
+    /* 小圆角设计，符合QQ的圆润风格 */
+    border-radius: 6px;
+    /* 适当内边距，让文本有呼吸空间 */
+    padding: 5px 10px;
+    /* 字体设置，接近QQ的默认字体 */
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    font-size: 18px;
+    /* 避免内容被选中时的默认高亮 */
+    selection-background-color: #cce8ff;
+    selection-color: #333333;
+}
+QLineEdit#lineEdit_4{
+    /* 背景色接近白色，略带灰色调 */
+    background-color: #f5f5f5;
+    /* 文本颜色使用深灰色，提高可读性 */
+    color: #333333;
+    /* 边框为淡灰色，不突兀 */
+    border: 1px solid #dcdcdc;
+    /* 小圆角设计，符合QQ的圆润风格 */
+    border-radius: 6px;
+    /* 适当内边距，让文本有呼吸空间 */
+    padding: 5px 10px;
+    /* 字体设置，接近QQ的默认字体 */
+    font-family: "Microsoft YaHei", "SimHei", sans-serif;
+    font-size: 18px;
+    /* 避免内容被选中时的默认高亮 */
+    selection-background-color: #cce8ff;
+    selection-color: #333333;
+}
+/* 输入框聚焦状态 - QQ风格中聚焦时边框会变蓝 */
+QLineEdit:focus {
+    border: 1px solid #4da6ff;
+    /* 轻微的阴影效果，增强聚焦感但不过分夸张 */
+    box-shadow: 0 0 3px rgba(77, 166, 255, 0.3);
+    background-color: white;
+}
+
+/* 输入框禁用状态 */
+QLineEdit:disabled {
+    background-color: #f0f0f0;
+    color: #999999;
+    border-color: #e0e0e0;
+}
+
+/* 只读状态样式 */
+QLineEdit:read-only {
+    background-color: #f0f0f0;
+    color: #666666;
+}
+
+/* 密码框样式 - 保持与普通输入框一致的风格 */
+QLineEdit[echoMode="2"] {
+    /* 密码框和普通输入框样式统一 */
+    background-color: #f5f5f5;
+}
+
+/* 搜索框变体 - 如果需要类似QQ搜索框的样式 */
+QLineEdit#searchEdit {
+    background-color: #eeeeee;
+    border-radius: 15px;
+    padding: 5px 15px;
+}
+
+QLineEdit#searchEdit:focus {
+    background-color: white;
+}
+/* 通用对话框拟物基础样式 */
+QDialog {
+    background-color: #f0f0f0;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    font-family: \"Microsoft YaHei\", \"Segoe UI\", sans-serif;
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* 消息框拟物样式 */
+QMessageBox {
+    background-color: #ffffff;
+    border: 1px solid #c0c0c0;
+    border-radius: 8px;
+    min-width: 400px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+}
+
+/* 消息框标题栏（拟物卡片效果） */
+QMessageBox QLabel#qt_msgbox_title {
+    color: #333333;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px 20px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f8f8f8, stop:1 #e8e8e8);
+    border-bottom: 1px solid #d0d0d0;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* 消息框内容区域 */
+QMessageBox QLabel#qt_msgbox_label {
+    color: #444444;
+    padding: 25px 20px;
+    line-height: 1.6;
+}
+
+/* 消息框按钮区域（拟物底部栏） */
+QMessageBox QDialogButtonBox {
+    padding: 15px 20px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f0f0f0, stop:1 #e0e0e0);
+    border-top: 1px solid #d0d0d0;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* 拟物按钮基础样式（立体凸起效果） */
+QMessageBox QPushButton, QDialog QPushButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f5f5f5, stop:1 #e5e5e5);
+    color: #333333;
+    border: 1px solid #c0c0c0;
+    border-radius: 5px;
+    padding: 8px 20px;
+    font-size: 18px;
+    min-width: 90px;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* 按钮悬停效果（亮度提升） */
+QMessageBox QPushButton:hover, QDialog QPushButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #f8f8f8, stop:1 #eeeeee);
+    border-color: #b0b0b0;
+}
+
+/* 按钮按下效果（凹陷效果） */
+QMessageBox QPushButton:pressed, QDialog QPushButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #e0e0e0, stop:1 #f0f0f0);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.1);
+}
+
+/* 主要按钮拟物样式（蓝色立体按钮） */
+QMessageBox QPushButton:default, QDialog QPushButton:default {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #4da6ff, stop:1 #0078d7);
+    color: white;
+    border-color: #0059b3;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* 警告框拟物样式（黄色立体效果） */
+QMessageBox[icon=\"1\"] {
+    border-color: #e0a000;
+}
+QMessageBox[icon=\"1\"] QLabel#qt_msgbox_title {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #fff8e6, stop:1 #ffe88e);
+    border-bottom-color: #ffd050;
+}
+QMessageBox[icon=\"1\"] QDialogButtonBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #fff8e6, stop:1 #ffe88e);
+    border-top-color: #ffd050;
+}
+
+/* 错误框拟物样式（红色立体效果） */
+QMessageBox[icon=\"3\"] {
+    border-color: #d02020;
+}
+QMessageBox[icon=\"3\"] QLabel#qt_msgbox_title {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffe6e6, stop:1 #ffb3b3);
+    border-bottom-color: #ff8080;
+}
+QMessageBox[icon=\"3\"] QDialogButtonBox {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffe6e6, stop:1 #ffb3b3);
+    border-top-color: #ff8080;
+}
+
+/* 输入框拟物样式（立体输入框） */
+QInputDialog QLineEdit {
+    margin: 0 16px;
+    padding: 10px 12px;
+    border: 1px solid #c0c0c0;
+    border-radius: 5px;
+    font-size: 18px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffffff, stop:1 #f5f5f5);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.05);
+}

@@ -1,0 +1,132 @@
+<!--
+  MQTT连接测试页面
+  用于测试和调试MQTT连接
+-->
+<view class="container">
+  <!-- 服务器配置 -->
+  <view class="config-section">
+    <view class="section-title">🔧 MQTT服务器配置</view>
+    
+    <view class="form-group">
+      <text class="label">服务器地址</text>
+      <view class="input-with-select">
+        <input class="input flex-1" 
+               value="{{mqttHost}}" 
+               bindinput="onHostInput" 
+               placeholder="例如: 127.0.0.1 或 broker.emqx.io"/>
+        <picker mode="selector" range="{{serverOptions}}" bindchange="onServerSelect" disabled="{{connected}}">
+          <view class="select-btn">
+            <text class="iconfont">📋</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+    
+    <view class="form-group">
+      <text class="label">端口号</text>
+      <input class="input" 
+             type="number"
+             value="{{mqttPort}}" 
+             bindinput="onPortInput" 
+             placeholder="WebSocket端口 (默认: 8083)"/>
+    </view>
+    
+    <view class="form-group">
+      <text class="label">WebSocket路径</text>
+      <input class="input" 
+             value="{{mqttPath}}" 
+             bindinput="onPathInput" 
+             placeholder="默认: /mqtt"/>
+    </view>
+    
+    <view class="quick-buttons">
+      <button class="quick-btn" bindtap="useLocalServer">使用本地服务器</button>
+      <button class="quick-btn" bindtap="usePublicServer">使用公共服务器</button>
+    </view>
+  </view>
+
+  <!-- 连接状态 -->
+  <view class="status-section">
+    <view class="section-title">📡 连接状态</view>
+    <view class="status-card {{connected ? 'status-connected' : 'status-disconnected'}}">
+      <text class="status-text">{{statusText}}</text>
+    </view>
+  </view>
+
+  <!-- 连接控制 -->
+  <view class="control-section">
+    <button class="control-btn connect-btn" 
+            bindtap="connectMqtt" 
+            disabled="{{connected || connecting}}">
+      {{connecting ? '连接中...' : '连接'}}
+    </button>
+    <button class="control-btn disconnect-btn" 
+            bindtap="disconnectMqtt" 
+            disabled="{{!connected}}">
+      断开连接
+    </button>
+  </view>
+
+  <!-- 断开连接功能说明 -->
+  <view class="disconnect-info" wx:if="{{connected}}">
+    <view class="info-title">🔌 断开连接功能</view>
+    <view class="info-content">
+      <text class="info-text">✓ 关闭MQTT连接</text>
+      <text class="info-text">✓ 停止数据接收</text>
+      <text class="info-text">✓ 不会自动重连</text>
+    </view>
+  </view>
+
+  <!-- 订阅测试 -->
+  <view class="test-section" wx:if="{{connected}}">
+    <view class="section-title">📥 订阅主题</view>
+    <view class="form-group">
+      <input class="input" 
+             value="{{subscribeTopic}}" 
+             bindinput="onSubscribeTopicInput" 
+             placeholder="输入要订阅的主题"/>
+      <button class="action-btn" bindtap="subscribe">订阅</button>
+    </view>
+    
+    <view class="subscribed-topics">
+      <text class="sub-title">已订阅的主题:</text>
+      <view class="topic-list">
+        <view class="topic-item" wx:for="{{subscribedTopics}}" wx:key="*this">
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发布测试 -->
+  <view class="test-section" wx:if="{{connected}}">
+    <view class="section-title">📤 发布消息</view>
+    <view class="form-group">
+      <text class="label">主题</text>
+      <input class="input" 
+             value="{{publishTopic}}" 
+             bindinput="onPublishTopicInput" 
+             placeholder="输入主题"/>
+    </view>
+    <view class="form-group">
+      <text class="label">消息</text>
+      <textarea class="textarea" 
+                value="{{publishMessage}}" 
+                bindinput="onPublishMessageInput" 
+                placeholder="输入消息内容 (支持JSON)"/>
+    </view>
+    <button class="action-btn" bindtap="publish">发布消息</button>
+  </view>
+
+  <!-- 消息日志 -->
+  <view class="log-section">
+    <view class="section-title">📝 消息日志</view>
+    <button class="clear-btn" bindtap="clearLog">清空日志</button>
+    <scroll-view class="log-scroll" scroll-y="true">
+      <view class="log-item" wx:for="{{logs}}" wx:key="index">
+        <text class="log-time">{{item.time}}</text>
+        <text class="log-content">{{item.message}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
